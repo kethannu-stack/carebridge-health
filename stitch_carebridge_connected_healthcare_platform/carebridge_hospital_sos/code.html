@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Hospital SOS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "tertiary": "#5a50a8",
+            "surface-container-high": "#dbe9ff",
+            "secondary-fixed": "#b5ebff",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#d1e4ff",
+            "secondary": "#00677f",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "background": "#f8f9ff",
+            "surface-dim": "#c2dcff",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#e4dfff",
+            "on-surface": "#001d36",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed": "#170065",
+            "primary": "#005f9e",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-primary": "#ffffff",
+            "outline": "#717881",
+            "secondary-fixed-dim": "#69d4f6",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d1e4ff",
+            "outline-variant": "#c1c7d2",
+            "inverse-primary": "#9dcaff",
+            "on-tertiary-fixed-variant": "#443991",
+            "inverse-surface": "#16324e",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#001f28",
+            "surface": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-primary-container": "#fdfcff",
+            "on-background": "#001d36",
+            "tertiary-fixed-dim": "#c7bfff",
+            "tertiary-container": "#7269c3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "4rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes sos-pulse-outer {
+      0% { transform: scale(0.95); opacity: 0.55; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    @keyframes sos-pulse-inner {
+      0% { transform: scale(0.96); opacity: 0.7; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+    .animate-sos-outer {
+      animation: sos-pulse-outer 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .animate-sos-inner {
+      animation: sos-pulse-inner 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.45s;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface via-surface-container-low to-surface-container text-on-surface min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- CareBridge SideNavBar -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 backdrop-blur-xl shadow-lg z-30">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="space-y-8">
+<!-- Brand & Clinician Header -->
+<div class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">CareBridge</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/70 border border-surface-container-lowest/80 shadow-sm">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="A calm, high-key portrait of Dr. Elena Vance, a confident female cardiologist in a crisp white clinical coat over a soft sky-blue blouse, smiling warmly in a sunlit modern medical sanctuary with soft natural daylight and a clean light-blue and white aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLhLjau-PVgity7ppASfDxY4-4YSQQXRPdW0eBtPRF_MGN0QbZTHLBhiSBIMeGr8M-7P1UOXUM1zpqACCtX5bdRKSgYdlzE1kmoBfHr16_GPYQiNedCBqPFxqgNRH2V6XBNOvpJ1VfTIrm8hasi2evXnwulDKmsM2CnwZN0jXgDAqXMv19YN-AFWs9i0EeF8iFynzG7AU9OLydABtkOrbuz1S7BX4pISUrhqgPHVhK"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- CTA & Footer Sign Out -->
+<div class="space-y-4">
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-md hover:bg-primary-container transition-all duration-200 active:scale-98 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Consultation</span>
+</button>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Clinical SOS Canvas -->
+<main class="flex-1 ml-64 min-h-screen relative overflow-hidden px-12 py-10 flex flex-col justify-between">
+<!-- Subtle Atmospheric Background Glows -->
+<div class="pointer-events-none absolute -top-24 right-16 w-96 h-96 rounded-full bg-secondary-container/25 blur-3xl"></div>
+<div class="pointer-events-none absolute bottom-10 left-20 w-80 h-80 rounded-full bg-primary-fixed/40 blur-3xl"></div>
+<!-- Top Header -->
+<header class="relative z-10 flex items-center justify-between max-w-6xl w-full mx-auto">
+<div class="space-y-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error-container/70 text-on-error-container">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-sm text-label-sm">Emergency Response Protocol</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Hospital SOS</h1>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 rounded-full bg-surface-container-lowest/70 backdrop-blur-xl border border-surface-container-lowest/80 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface">Health Passport Ready</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ID: CB-8841-V</span>
+</div>
+</header>
+<!-- Centerpiece & Surrounding Floating Panels -->
+<section class="relative z-10 max-w-6xl w-full mx-auto my-auto py-8 grid grid-cols-12 gap-6 items-center">
+<!-- Left Column: Nearest Emergency Routing & Auto-Shared Contacts -->
+<div class="col-span-4 space-y-6">
+<!-- Panel 1: Nearest Emergency Routing -->
+<div class="p-6 rounded-xl bg-surface-container-lowest/70 backdrop-blur-xl border border-surface-container-lowest/80 shadow-lg space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-primary-fixed/70 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">local_hospital</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Nearest Emergency Routing</p>
+<h2 class="font-title-lg text-title-lg text-on-surface">St. Jude Trauma Center</h2>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed-variant font-label-sm text-label-sm">4 mins away</span>
+</div>
+<div class="relative h-28 w-full rounded-lg overflow-hidden border border-surface-container-lowest/80">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist light-mode clinical navigation map of San Francisco showing a soft sky-blue and white street grid with a subtle glowing blue route line leading to St. Jude Trauma Center. High-clarity editorial aesthetic." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD2bsNQ3eDBz22wx1teLFjokPcYt2O5ASgMhB2T34YZ_oUfsXpLqXu2kPC5VJXfRfwMpej47XBCI7ygjqQrH1UsCcrXuNX-RsE8qe0QJf43T1fw2Zz3FiWUIf5v7npEbCeWwwCuiaToQFQRZRcvLGbGd70QzzHRaz_8TVxvjKs9LRtBpB8DGpH78XXXaPqwhoeimLZRJFSXd59q6J8MrtRm_a6D1JAoK-xB02iKPKH"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-on-surface font-label-sm text-label-sm shadow-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[14px]">bed</span>
+<span>14 ICU beds ready</span>
+</div>
+</div>
+</div>
+<!-- Panel 2: Auto-Shared Emergency Contacts & Caregiver Circle -->
+<div class="p-6 rounded-xl bg-surface-container-lowest/70 backdrop-blur-xl border border-surface-container-lowest/80 shadow-lg space-y-4">
+<div class="flex items-center justify-between">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Auto-Shared Emergency Contacts</p>
+<span class="font-label-sm text-label-sm text-primary">Caregiver Circle</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between py-1.5 border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md font-semibold">EV</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Primary Cardiologist</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Auto-Notify</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-md text-label-md font-semibold">MV</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Marcus Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Next of Kin • Spouse</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">SMS + Live GPS</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-label-md text-label-md font-semibold">CC</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">CareBridge Triage Desk</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">24/7 Clinical Dispatch</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Standby</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Column: Prominent Tactile Circular 'TRIGGER SOS' Button -->
+<div class="col-span-4 flex flex-col items-center justify-center text-center space-y-6">
+<div class="relative flex items-center justify-center w-64 h-64">
+<!-- Subtle Pulse Rings -->
+<span class="absolute inset-0 rounded-full bg-error/20 animate-sos-outer pointer-events-none"></span>
+<span class="absolute inset-4 rounded-full bg-error/25 animate-sos-inner pointer-events-none"></span>
+<!-- Tactile Circular Button -->
+<button class="relative z-10 w-48 h-48 rounded-full bg-error text-on-error shadow-xl hover:shadow-2xl transition-all duration-200 active:scale-95 flex flex-col items-center justify-center gap-2 border-4 border-surface-container-lowest/80 focus:outline-none focus:ring-4 focus:ring-error/30" id="sosTriggerBtn" type="button">
+<span class="material-symbols-outlined text-[40px]">emergency_share</span>
+<span class="font-title-lg text-title-lg tracking-wide" id="sosBtnLabel">TRIGGER SOS</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs" id="sosHelperCopy">
+            Hold or click to alert nearest emergency unit &amp; share Health Passport
+          </p>
+</div>
+<!-- Right Column: Live Alert Status Timeline & Cancel Alert -->
+<div class="col-span-4">
+<div class="p-6 rounded-xl bg-surface-container-lowest/70 backdrop-blur-xl border border-surface-container-lowest/80 shadow-lg space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Response Telemetry</p>
+<h2 class="font-title-lg text-title-lg text-on-surface">Live Alert Status</h2>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" id="statusBadge">Standby</span>
+</div>
+<!-- Timeline -->
+<ol class="relative border-l border-outline-variant/50 ml-3 space-y-6 py-1">
+<li class="ml-6">
+<span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-primary text-on-primary ring-4 ring-surface-container-lowest" id="dotStandby">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<h3 class="font-label-md text-label-md text-on-surface font-semibold">Standby</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Health Passport encrypted &amp; GPS locked.</p>
+</li>
+<li class="ml-6">
+<span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant ring-4 ring-surface-container-lowest transition-colors duration-300" id="dotDispatched">
+<span class="material-symbols-outlined text-[12px]">sensors</span>
+</span>
+<h3 class="font-label-md text-label-md text-on-surface-variant font-semibold" id="titleDispatched">Dispatched</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Alert transmitted to St. Jude Trauma Center.</p>
+</li>
+<li class="ml-6">
+<span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant ring-4 ring-surface-container-lowest transition-colors duration-300" id="dotEnRoute">
+<span class="material-symbols-outlined text-[12px]">ambulance</span>
+</span>
+<h3 class="font-label-md text-label-md text-on-surface-variant font-semibold" id="titleEnRoute">En Route</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">EMS unit &amp; Caregiver Circle live tracking.</p>
+</li>
+</ol>
+<!-- Secondary Control: Cancel Alert -->
+<button class="w-full py-2.5 px-4 rounded-full bg-surface-container-lowest/60 border border-outline-variant/60 text-on-surface font-label-md text-label-md font-medium hover:bg-surface-container transition-all duration-200 active:scale-98 flex items-center justify-center gap-2" id="cancelAlertBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Cancel Alert</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Subtle Clinical Note -->
+<footer class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between text-on-surface-variant">
+<p class="font-label-sm text-label-sm">Encrypted HL7 FHIR Health Passport • End-to-End Clinical Dispatch</p>
+<p class="font-label-sm text-label-sm">CareBridge Emergency OS</p>
+</footer>
+</main>
+</div>
+<script>
+    const sosBtn = document.getElementById("sosTriggerBtn");
+    const sosBtnLabel = document.getElementById("sosBtnLabel");
+    const sosHelperCopy = document.getElementById("sosHelperCopy");
+    const statusBadge = document.getElementById("statusBadge");
+    const dotDispatched = document.getElementById("dotDispatched");
+    const titleDispatched = document.getElementById("titleDispatched");
+    const dotEnRoute = document.getElementById("dotEnRoute");
+    const titleEnRoute = document.getElementById("titleEnRoute");
+    const cancelAlertBtn = document.getElementById("cancelAlertBtn");
+
+    let dispatchTimer = null;
+
+    function activateSOS() {
+      sosBtnLabel.textContent = "SOS ACTIVE";
+      sosHelperCopy.textContent = "Emergency unit alerted. Health Passport & live GPS shared.";
+      statusBadge.textContent = "Dispatched";
+      statusBadge.className = "px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm";
+
+      dotDispatched.className = "absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-error text-on-error ring-4 ring-surface-container-lowest transition-colors duration-300";
+      titleDispatched.className = "font-label-md text-label-md text-on-surface font-semibold";
+
+      clearTimeout(dispatchTimer);
+      dispatchTimer = setTimeout(() => {
+        statusBadge.textContent = "En Route";
+        dotEnRoute.className = "absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-error text-on-error ring-4 ring-surface-container-lowest transition-colors duration-300";
+        titleEnRoute.className = "font-label-md text-label-md text-on-surface font-semibold";
+      }, 1400);
+    }
+
+    function resetSOS() {
+      clearTimeout(dispatchTimer);
+      sosBtnLabel.textContent = "TRIGGER SOS";
+      sosHelperCopy.textContent = "Hold or click to alert nearest emergency unit & share Health Passport";
+      statusBadge.textContent = "Standby";
+      statusBadge.className = "px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm";
+
+      dotDispatched.className = "absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant ring-4 ring-surface-container-lowest transition-colors duration-300";
+      titleDispatched.className = "font-label-md text-label-md text-on-surface-variant font-semibold";
+
+      dotEnRoute.className = "absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant ring-4 ring-surface-container-lowest transition-colors duration-300";
+      titleEnRoute.className = "font-label-md text-label-md text-on-surface-variant font-semibold";
+    }
+
+    sosBtn.addEventListener("click", activateSOS);
+    cancelAlertBtn.addEventListener("click", resetSOS);
+  </script>
+</body></html>

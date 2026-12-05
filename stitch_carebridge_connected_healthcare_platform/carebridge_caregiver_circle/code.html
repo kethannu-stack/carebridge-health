@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Caregiver Circle</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#005f9e",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#dbe9ff",
+            "inverse-surface": "#16324e",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#7269c3",
+            "secondary-fixed-dim": "#69d4f6",
+            "on-tertiary-fixed": "#170065",
+            "tertiary-fixed": "#e4dfff",
+            "on-primary-container": "#fdfcff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface": "#f8f9ff",
+            "surface-container-highest": "#d1e4ff",
+            "surface-bright": "#f8f9ff",
+            "tertiary-fixed-dim": "#c7bfff",
+            "on-secondary-fixed-variant": "#004e60",
+            "surface-variant": "#d1e4ff",
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#c2dcff",
+            "secondary": "#00677f",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#443991",
+            "outline-variant": "#c1c7d2",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "outline": "#717881",
+            "primary-fixed-dim": "#9dcaff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#00497b",
+            "secondary-fixed": "#b5ebff",
+            "on-surface": "#001d36",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#5a50a8",
+            "surface-tint": "#0062a1",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "surface-container": "#e5eeff",
+            "on-secondary-fixed": "#001f28",
+            "inverse-primary": "#9dcaff",
+            "on-background": "#001d36",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "background": "#f8f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "2rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "4rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .atmospheric-bg {
+      background: radial-gradient(circle at 18% 12%, #d1e4ff 0%, #eef4ff 42%, #f8f9ff 100%);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.08);
+    }
+    .glass-panel-soft {
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 16px 32px -12px rgba(16, 45, 73, 0.06);
+    }
+  </style>
+</head>
+<body class="atmospheric-bg text-on-surface min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- CareBridge SideNavBar -->
+<aside class="fixed top-0 left-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-30">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="space-y-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">cardiology</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">CareBridge</span>
+</div>
+<!-- Clinician Profile Header -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/60">
+<img alt="Clinician profile portrait" class="w-11 h-11 rounded-full object-cover ring-2 ring-surface-container-lowest" data-alt="Warm, natural-light portrait of Dr. Elena Vance, a confident female cardiologist in her early 40s wearing a tailored white clinical coat over a soft sky-blue blouse, set against a softly blurred, sunlit modern medical sanctuary with airy glass and sky-blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEmVWm_8Qhwxf4QRlH8OqfKcY7MfAhm_pKvTB7OR9Yv3bYYISpOrRhyRzPkPJylkCiypYB6axVfpLZG-nGHM5V1ga-oIdbrwmwoTdd2Em9-TcOqqO5SwAChvR2cQSpTHluWTMhdF2sVD-RYYFWvpv5SjJwtaZ9RnWdq6SK39QpmpbvB5Ui3aqqB_ofB4pcP3zhv2dVYeoNZ6kcc0fkuS6xPvyONFbB_OOAdSEGaoKJ"/>
+<div class="min-w-0">
+<p class="font-title-lg text-title-lg text-on-surface truncate">Dr. Elena Vance</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/75 text-primary dark:text-inverse-primary font-semibold hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Primary CTA -->
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md hover:bg-primary-container transition-all duration-200 active:scale-98" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Consultation</span>
+</button>
+</div>
+<!-- Footer Sign Out -->
+<div>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 px-12 py-12 max-w-[1440px]">
+<!-- Top Editorial Hero -->
+<header class="grid grid-cols-12 gap-gutter items-end mb-12">
+<div class="col-span-8 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed-variant">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm">Patient Experience · Connected Support Network</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface">Caregiver Circle</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Manage who walks alongside your care journey. Grant granular access to vitals, medications, and emergency alerts across your trusted family and clinical team.
+          </p>
+</div>
+<div class="col-span-4 flex justify-end items-center gap-3 pb-2">
+<button class="px-6 py-3.5 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-2 shadow-lg hover:bg-primary-container transition-all duration-200 active:scale-95" id="inviteBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Invite Caregiver</span>
+</button>
+</div>
+</header>
+<!-- 12-Column Asymmetric Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left 8 Columns: Connected Circle Member Cards -->
+<section aria-label="Connected Caregiver Circle" class="col-span-8 space-y-6">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Trusted Circle (4 Active)</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Real-time permission sync enabled</span>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Member 1: Marcus Vance -->
+<article class="glass-panel rounded-xl p-6 space-y-5 transition-all duration-300 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<img alt="Marcus Vance" class="w-14 h-14 rounded-full object-cover ring-2 ring-surface-container-lowest" data-alt="Warm, sunlit portrait of Marcus Vance, a kind-eyed man in his late 40s wearing a soft knit sweater, photographed in natural daylight with a serene sky-blue atmospheric background matching a modern healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmcoqs1YzfMJwv9kUitEGfxRl7r0nNUooX6otbAGQeCrCOaUvN4JYYRTTyXQ1Ee-lU6tJaclutD4woeDgM94iAmsPKq73vTa-oKmqbnEvtnIL1I9ozbQBWXLaf2nfk3lgrK3df07DE5yYc7rp8hl5zQjLYLCa_7JqrQjzOS26cogdItQgo9FmY7CQWht_lhi44RfRYFryqdjfFPhil54OYG0RjaLnxLwmoGFEjiU5p"/>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Marcus Vance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Spouse / Primary Caregiver</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Primary</span>
+</div>
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">View Vitals</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Receive SOS Alerts</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Manage Appointments</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface">View Medications</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+</div>
+</article>
+<!-- Member 2: Maya Lin -->
+<article class="glass-panel rounded-xl p-6 space-y-5 transition-all duration-300 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<img alt="Maya Lin" class="w-14 h-14 rounded-full object-cover ring-2 ring-surface-container-lowest" data-alt="Bright, natural-light portrait of Maya Lin, a warm and attentive young woman in her late 20s wearing a minimalist cream blouse, set against a soft sky-blue airy backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxfM08q9oEg0f40ZSoIbepsNmn_87jJ6secVoZPJ7vZkPmzcLPpjrmC0w0BDn4bMsTZ9wy4XtygRS6mI_9zy8i1b50b5Ant2WKQuH0xfkL8mNOwSl6KxhY11sNu3t5ueP6HGnd44R2Wy3t7PhHWTLCNpO4QaeIUv0wP8MDIqDJNvoTDxw_jseJzUgR1k5veMcqd5VtXuPYZzWq4XR8rBdYq9UTUrRzfUuPKgHVjRWw"/>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Maya Lin</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Daughter</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Family</span>
+</div>
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">View Vitals</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Receive SOS Alerts</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Manage Appointments</span>
+<button aria-checked="false" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-outline-variant transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-1"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface">View Medications</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+</div>
+</article>
+<!-- Member 3: Dr. Elena Vance -->
+<article class="glass-panel rounded-xl p-6 space-y-5 transition-all duration-300 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<img alt="Dr. Elena Vance" class="w-14 h-14 rounded-full object-cover ring-2 ring-surface-container-lowest" data-alt="Editorial portrait of Dr. Elena Vance, a poised cardiologist in a crisp white lab coat, illuminated by soft daylight with a tranquil sky-blue clinical sanctuary background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6s9CkvtwNwiZb0SxbYtiZs-q0uEIj2ByiEALkOlH3hTE_t3TgN0p3JKgJqfGqmftNvrQBR7tFwZiFZObvsiejevLC73pvpT7ZQ_5sGO2q4tOaONObcq92rKkEQvr38wpXBEC2anx806t4g2te9yn_oEKCMPAQST9jrKPOdyTvKC3a8Kr8SfsrtuUmjENVSc7wADz81cPeWRTqyWJGafZC-nNx8RpfYDyZ8dNSN_3F"/>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Dr. Elena Vance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cardiologist</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Clinician</span>
+</div>
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">View Vitals</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Receive SOS Alerts</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Manage Appointments</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface">View Medications</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+</div>
+</article>
+<!-- Member 4: Community Health Worker -->
+<article class="glass-panel rounded-xl p-6 space-y-5 transition-all duration-300 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<img alt="Jordan Rivera" class="w-14 h-14 rounded-full object-cover ring-2 ring-surface-container-lowest" data-alt="Approachable portrait of Jordan Rivera, a Community Health Worker in a soft slate-blue polo shirt, smiling gently in natural morning light against a clean, airy sky-blue background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdTvp2L4PyQyL1j2yHpCGE8DTzHN3JCvx9vAZEOmJMvO1vUtyKaFgE646_JHec7Vyz-MuXKdWyt76t6wYndP_dLTMWJRMQXoyHTE2kXO1X32PDpo9yqJbCYh5CiIPNBxebgrTSlTP-pgnk3r-_8NnISRO-nanLsiKodrwvCTW_fsiUT-tbNKkdz5wt6myF7f30lrYjdYgzpSpVNa2bL8vTA6HXGMvtsTZKr_3vGROL"/>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Jordan Rivera</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Community Health Worker</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Support</span>
+</div>
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">View Vitals</span>
+<button aria-checked="false" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-outline-variant transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-1"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Receive SOS Alerts</span>
+<button aria-checked="false" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-outline-variant transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-1"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-on-surface/5">
+<span class="font-body-sm text-body-sm text-on-surface">Manage Appointments</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface">View Medications</span>
+<button aria-checked="true" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors duration-200" role="switch" type="button">
+<span class="inline-block h-4 w-4 transform rounded-full bg-on-primary transition-transform duration-200 translate-x-6"></span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Right 4 Columns: Emergency Auto-Share & Live Shared Activity Feed -->
+<aside class="col-span-4 space-y-6">
+<!-- Emergency Auto-Share Status Panel -->
+<section aria-label="Emergency Auto-Share" class="glass-panel rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">emergency_share</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Emergency Auto-Share</h2>
+<p class="font-label-sm text-label-sm text-secondary">SOS Protocol Active</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Armed</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              If an SOS alert is triggered, live GPS location, 12-Lead ECG snapshot, and current medication list are immediately dispatched to:
+            </p>
+<div class="space-y-2.5 pt-1">
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Marcus Vance</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SMS + Push</span>
+</div>
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Maya Lin</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Push Alert</span>
+</div>
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Dr. Elena Vance</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Clinical Triage</span>
+</div>
+</div>
+</section>
+<!-- Live Shared Activity Feed -->
+<section aria-label="Live Shared Activity Feed" class="glass-panel-soft rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface">Live Shared Activity Feed</h2>
+<span class="material-symbols-outlined text-primary text-[20px]">notifications_active</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3 pb-3.5 border-b border-on-surface/5">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">medication</span>
+</div>
+<div class="space-y-0.5">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Morning medication confirmed</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Shared with Marcus Vance, Maya Lin · 8:14 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-3 pb-3.5 border-b border-on-surface/5">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">ecg_heart</span>
+</div>
+<div class="space-y-0.5">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">12-Lead ECG synced</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Normal Sinus Rhythm · Sent to Dr. Elena Vance · 7:42 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-3 pb-3.5 border-b border-on-surface/5">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+</div>
+<div class="space-y-0.5">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Cardiology follow-up confirmed</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Updated by Jordan Rivera · Yesterday</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">vital_signs</span>
+</div>
+<div class="space-y-0.5">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Resting heart rate 64 bpm</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Shared with Caregiver Circle · Yesterday</p>
+</div>
+</div>
+</div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    document.querySelectorAll('.perm-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const isChecked = toggle.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        toggle.setAttribute('aria-checked', String(nextState));
+        const knob = toggle.querySelector('span');
+        if (nextState) {
+          toggle.classList.remove('bg-outline-variant');
+          toggle.classList.add('bg-primary');
+          knob.classList.remove('translate-x-1');
+          knob.classList.add('translate-x-6');
+        } else {
+          toggle.classList.remove('bg-primary');
+          toggle.classList.add('bg-outline-variant');
+          knob.classList.remove('translate-x-6');
+          knob.classList.add('translate-x-1');
+        }
+      });
+    });
+  </script>
+</body></html>

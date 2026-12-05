@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Community Care Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed-dim": "#c7bfff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-secondary-container": "#006076",
+            "surface-variant": "#d1e4ff",
+            "tertiary-container": "#7269c3",
+            "tertiary-fixed": "#e4dfff",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#69d4f6",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-surface": "#001d36",
+            "primary-fixed": "#d0e4ff",
+            "primary": "#005f9e",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "tertiary": "#5a50a8",
+            "on-tertiary-container": "#fffbff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#443991",
+            "background": "#f8f9ff",
+            "on-primary-container": "#fdfcff",
+            "surface-container-highest": "#d1e4ff",
+            "primary-container": "#2d78ba",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#72dcff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#16324e",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "outline-variant": "#c1c7d2",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dbe9ff",
+            "inverse-primary": "#9dcaff",
+            "surface-container": "#e5eeff",
+            "surface": "#f8f9ff",
+            "secondary-fixed": "#b5ebff",
+            "surface-container-low": "#eef4ff",
+            "surface-bright": "#f8f9ff",
+            "on-surface-variant": "#414750",
+            "on-secondary-fixed": "#001f28",
+            "on-tertiary-fixed": "#170065",
+            "on-background": "#001d36",
+            "surface-dim": "#c2dcff",
+            "outline": "#717881",
+            "secondary": "#00677f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xl": "4rem",
+            "space-lg": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.08);
+    }
+    .pulse-ring {
+      animation: pulse-orb 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse-orb {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 0.4; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface-dim via-surface-container-low to-surface-bright text-on-surface min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Portal Sidebar) -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<!-- Top Section: Brand + Clinician Header + Nav -->
+<div class="space-y-8">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-md">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CareBridge</span>
+</div>
+<!-- Clinician Profile -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/60 border border-surface-container-lowest/80">
+<img alt="Clinician profile portrait" class="w-11 h-11 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="A warm, natural-light portrait of Dr. Elena Vance, a compassionate female cardiologist in her late thirties wearing a crisp white coat over soft sky-blue attire. The background is a softly blurred, sunlit clinical sanctuary with airy blue and white tones, evoking calm authority and human warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiFupGhxgvAtCf-FBH9FD3r-GHlomjeY53AUIH4mGyRrPaGaRO1N_gmh9WNLhPF3HtTX7hjm6-h4GrkJnxZuwSfCweuPKaSaBdb7GSTFTjQPgEYR_HEiHPWU-WdEW5CFiw-rXleNbLs5HZafu0cKncaPov86rHS9T9R7sVOkS9gFnefdsfbH1TSPfZzqw5cgnjs-nrHwBUj_yxsF-sFxzfZdiPgk89UUKk9qsxuolO"/>
+<div class="min-w-0">
+<p class="font-title-lg text-title-lg text-on-surface truncate">Dr. Elena Vance</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container-lowest/80 text-primary dark:text-inverse-primary font-semibold hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Section: Primary CTA + Sign Out -->
+<div class="space-y-4">
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md hover:bg-primary-container active:scale-98 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 18px;">add</span>
+<span>New Consultation</span>
+</button>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas (1440px Desktop Optimized) -->
+<main class="ml-64 min-h-screen px-8 py-10 lg:px-12 lg:py-12">
+<div class="max-w-7xl mx-auto space-y-10">
+<!-- Editorial Header & Quick Vitals Action -->
+<header class="grid grid-cols-12 gap-gutter items-end">
+<div class="col-span-12 lg:col-span-7 space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/70 border border-surface-container-lowest text-primary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm">Eastside District · 14 Active Households</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface">Community Care</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Coordinating home visits, maternal wellness, and specialist tele-consults across your neighborhood sanctuary.
+          </p>
+</div>
+<!-- Quick Vitals & Symptom Logging Action Panel -->
+<div class="col-span-12 lg:col-span-5">
+<div class="glass-panel rounded-xl p-5 flex items-center justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant">Field Intake</p>
+<p class="font-title-lg text-title-lg text-on-surface">Quick Vitals &amp; Symptom Log</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Record BP, SpO2, or maternal symptoms offline-ready</p>
+</div>
+<button class="shrink-0 px-5 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md hover:bg-primary-container transition-all duration-200 flex items-center gap-2" id="open-vitals-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">ecg_heart</span>
+<span>Log Vitals</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Bento Grid: Luminous Community Health Map + Floating Glassmorphic Panels -->
+<section class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left 7 Columns: Luminous Community Health Map & Household Visit Visualization -->
+<div class="col-span-12 lg:col-span-7 space-y-6">
+<div class="glass-panel rounded-xl p-4 relative overflow-hidden">
+<div class="flex items-center justify-between px-2 pb-4">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Household Visit Map</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live neighborhood route &amp; priority wellness pins</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">6 Visits Today</span>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed/60 text-on-tertiary-fixed-variant font-label-sm text-label-sm">1 Urgent</span>
+</div>
+</div>
+<!-- Map Container -->
+<div class="relative w-full h-[420px] rounded-xl overflow-hidden bg-surface-container-low">
+<div class="w-full h-full bg-cover bg-center opacity-85" data-alt="A serene, sunlit, minimalist aerial neighborhood map illustration in soft sky-blue, crisp white, and pale slate tones. Gentle winding streets, leafy parks, and calm residential blocks are rendered in an airy editorial style with luminous atmospheric lighting and zero visual clutter." data-location="Portland, Oregon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvaqjz9LbHs0wPaHPSkD9fu6ub2UeKT04xjM7DiBzgNrchfAbHTlPR_sJJVvLCQiMKP1NkO4zgzCqtWENXTme7BwonFOYhaN4gBeB61RMAViuqcaHclQV3e-w3gfwIHT2PKYVZDciDRP9SIRJ48NRtz-MrHhN5NxXQByfTlsczQHlfPK_anReExdcoGOBqhdumh2fyetp5vblatbne-KHXg07JRlnFjnvDLR20M5J8')"></div>
+<!-- Soft Sky Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low/60 via-transparent to-transparent pointer-events-none"></div>
+<!-- Interactive Household Pin 1 (Active) -->
+<button class="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 group focus:outline-none" type="button">
+<span class="absolute inset-0 rounded-full bg-secondary-fixed-dim pulse-ring"></span>
+<span class="relative flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md border border-surface-container-lowest text-on-surface font-label-sm text-label-sm group-hover:scale-105 transition-transform">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span>Maya Lin · 09:30 AM</span>
+</span>
+</button>
+<!-- Interactive Household Pin 2 (Urgent) -->
+<button class="absolute top-1/2 right-1/4 -translate-y-1/2 group focus:outline-none" type="button">
+<span class="absolute inset-0 rounded-full bg-tertiary-fixed-dim pulse-ring"></span>
+<span class="relative flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md border border-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm group-hover:scale-105 transition-transform">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span>Elena Rostova · Escalated</span>
+</span>
+</button>
+<!-- Interactive Household Pin 3 -->
+<button class="absolute bottom-1/4 left-1/2 -translate-x-1/2 group focus:outline-none" type="button">
+<span class="relative flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md border border-surface-container-lowest text-on-surface font-label-sm text-label-sm group-hover:scale-105 transition-transform">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Marcus Vance · 01:15 PM</span>
+</span>
+</button>
+<!-- Floating Route Summary Pill -->
+<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-3 rounded-xl bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest/80 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">directions_walk</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Optimized Community Route</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3.4 miles total · Next stop in 12 mins</p>
+</div>
+</div>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-primary font-label-md text-label-md hover:bg-primary-fixed transition-colors" type="button">
+                  Start Route
+                </button>
+</div>
+</div>
+</div>
+<!-- Urgent Escalation / Tele-Consult Trigger -->
+<div class="glass-panel rounded-xl p-6 bg-gradient-to-r from-surface-container-lowest/80 to-tertiary-fixed/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">video_call</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<h3 class="font-title-lg text-title-lg text-on-surface">Urgent Escalation &amp; Tele-Consult</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Specialist On-Call</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Connect household patients directly with Cardiology or Maternal-Fetal Medicine at Mercy General.
+                </p>
+</div>
+</div>
+<button class="shrink-0 px-5 py-3 rounded-full bg-tertiary text-on-tertiary font-label-md text-label-md shadow-md hover:bg-tertiary-container transition-all duration-200 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">call</span>
+<span>Connect Specialist</span>
+</button>
+</div>
+</div>
+<!-- Right 5 Columns: Today's Home Visits & Maternal/Chronic Care Checklists -->
+<div class="col-span-12 lg:col-span-5 space-y-6">
+<!-- Today's Home Visits & Follow-ups -->
+<div class="glass-panel rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface">Today's Home Visits &amp; Follow-ups</h2>
+<span class="font-label-sm text-label-sm text-primary">View All</span>
+</div>
+<div class="divide-y divide-outline-variant/30 space-y-4">
+<!-- Visit 1 -->
+<div class="pt-1 flex items-center justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<p class="font-body-md text-body-md font-medium text-on-surface">Maya Lin</p>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Postpartum</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">09:30 AM · 412 Alder St · BP &amp; Lactation Check</p>
+</div>
+<button aria-label="Open visit details" class="p-2 rounded-full bg-surface-container-low text-primary hover:bg-primary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+</div>
+<!-- Visit 2 -->
+<div class="pt-4 flex items-center justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<p class="font-body-md text-body-md font-medium text-on-surface">Elena Rostova</p>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Follow-up</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">11:00 AM · 88 Cedar Ave · Gestational Hypertension</p>
+</div>
+<button aria-label="Open visit details" class="p-2 rounded-full bg-surface-container-low text-primary hover:bg-primary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+</div>
+<!-- Visit 3 -->
+<div class="pt-4 flex items-center justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<p class="font-body-md text-body-md font-medium text-on-surface">Marcus Vance</p>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed-variant font-label-sm text-label-sm">Chronic Care</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">01:15 PM · 1920 Oak Blvd · CHF Medication Adherence</p>
+</div>
+<button aria-label="Open visit details" class="p-2 rounded-full bg-surface-container-low text-primary hover:bg-primary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Maternal & Chronic Care Checklists -->
+<div class="glass-panel rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Maternal &amp; Chronic Care Checklists</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active household protocol items</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">3 / 4 Done</span>
+</div>
+<div class="space-y-3">
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<div class="space-y-0.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium block">Prenatal Blood Pressure &amp; Edema Screen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Maya Lin · Verified 142/88 mmHg</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<div class="space-y-0.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium block">A1C &amp; Glucometer Sync</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Marcus Vance · Fasting 118 mg/dL</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors cursor-pointer">
+<input class="mt-0.5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<div class="space-y-0.5">
+<span class="font-body-sm text-body-sm text-on-surface font-medium block">Postpartum Depression (EPDS) Screening</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Due during 11:00 AM home visit</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

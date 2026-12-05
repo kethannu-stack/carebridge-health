@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Bed &amp; ICU Availability</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "tertiary": "#5a50a8",
+            "surface-container-high": "#dbe9ff",
+            "secondary-fixed": "#b5ebff",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#d1e4ff",
+            "secondary": "#00677f",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "background": "#f8f9ff",
+            "surface-dim": "#c2dcff",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#e4dfff",
+            "on-surface": "#001d36",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed": "#170065",
+            "primary": "#005f9e",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-primary": "#ffffff",
+            "outline": "#717881",
+            "secondary-fixed-dim": "#69d4f6",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d1e4ff",
+            "outline-variant": "#c1c7d2",
+            "inverse-primary": "#9dcaff",
+            "on-tertiary-fixed-variant": "#443991",
+            "inverse-surface": "#16324e",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#001f28",
+            "surface": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-primary-container": "#fdfcff",
+            "on-background": "#001d36",
+            "tertiary-fixed-dim": "#c7bfff",
+            "tertiary-container": "#7269c3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "4rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .hotspot-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #72dcff;
+      animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface-container-highest via-surface-container-low to-surface text-on-surface min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- CareBridge SideNavBar -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="space-y-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-md">
+<span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;">vital_signs</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CareBridge</span>
+</div>
+<!-- Clinician Profile -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/70 border border-surface-container-lowest">
+<img alt="Clinician profile portrait" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="A warm, editorial portrait of Dr. Elena Vance, a confident female cardiologist in her late thirties wearing a crisp white clinical coat over soft sky-blue attire, illuminated by natural daylight in a modern sunlit hospital sanctuary." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWRRE-gkgGTIIE7Oh-hjuDQKkLOIuuGGBy-aiXGBuERspE64LVo0BREJCKeJS9lhU2HfQlF01Ajy2vKzAfBQFgrPg8FuDft5EEFC7VHhopasDlUenNKYWXgvfM9dvWuNraa4mbJOvuIkZPesG0_-KUY5afUhZ02oCGLzvG0mgVi2qZnYLv-t2j9Nb0VBxN76y7GMGdR1S1fi86SYRoKNtf-NwuFx_JlB7ZWpEdk6mu"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Portal Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-primary dark:text-inverse-primary font-semibold bg-surface-container-lowest/80 shadow-sm transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA & Sign Out -->
+<div class="space-y-3">
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-md hover:bg-primary-container transition-all duration-200 active:scale-98 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-body-md">add</span>
+<span>New Consultation</span>
+</button>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 p-8 lg:p-10 max-w-[1440px]">
+<!-- Top Controls Bar -->
+<header class="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-8">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/60 text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              Live Capacity Telemetry
+            </span>
+<span class="font-label-md text-label-md text-on-surface-variant" id="last-updated-text">Last updated: Just now</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Bed &amp; ICU Availability</h1>
+</div>
+<!-- Controls Cluster -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Hospital Selector Dropdown -->
+<div class="relative">
+<label class="sr-only" for="hospital-select">Select Hospital</label>
+<select class="glass-pill appearance-none pl-4 pr-10 py-2.5 rounded-full font-label-md text-label-md text-on-surface font-medium focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" id="hospital-select">
+<option value="st-jude">St. Jude Heart Institute</option>
+<option value="mercy">Mercy General Hospital</option>
+<option value="mount-sinai">Mount Sinai Cardiac Center</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">expand_more</span>
+</div>
+<!-- Bed Category Tabs -->
+<div aria-label="Bed Categories" class="glass-pill p-1 rounded-full flex items-center gap-1" role="tablist">
+<button class="category-tab px-4 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200" data-category="general" type="button">General Ward</button>
+<button class="category-tab px-4 py-1.5 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all duration-200" data-category="icu" type="button">ICU</button>
+<button class="category-tab px-4 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200" data-category="ventilator" type="button">Ventilator</button>
+</div>
+<!-- Refresh Live Data Button -->
+<button class="glass-pill px-4 py-2.5 rounded-full font-label-md text-label-md text-on-surface hover:text-primary flex items-center gap-2 transition-all duration-200 active:scale-95" id="refresh-btn" type="button">
+<span class="material-symbols-outlined text-body-md" id="refresh-icon">refresh</span>
+<span>Refresh Live Data</span>
+</button>
+</div>
+</header>
+<!-- Main Asymmetric Grid -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Centerpiece: 3D Hospital Ward & ICU Room Visualization (8 cols) -->
+<section class="col-span-12 lg:col-span-8 relative rounded-xl overflow-hidden glass-panel min-h-[540px] flex flex-col justify-between">
+<!-- 3D Render Background -->
+<div class="relative w-full h-[540px]">
+<img alt="3D Hospital Ward and ICU Room Visualization" class="w-full h-full object-cover" data-alt="A serene, ultra-modern 3D architectural visualization of a sunlit hospital ICU room and cardiac ward, featuring soft natural daylight streaming through floor-to-ceiling windows, clean white and sky-blue medical equipment, a sleek glass-partitioned patient bay, and subtle atmospheric depth in a calm light-mode healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcBh5713RDEPJmnmR3YDBZcEln4050-pTSBmgNANDYLrQG2YCD0BGRxgK5KY1DWQ_Q0i5GB82jdgoIA4fiUBUkOpylQoHLDMiOeJks3KlB6MerrsMkw4_G-xuhi97QD2eS_Bb_5fVDRGZe19HRZhL9uQwv4StqvMPwreg6zSIFKVJhomLIR5AkewECUBRVFNwLuB1GAPBFyN8LxmWmqT1I57h6byF1w4Uz--PKlQWr"/>
+<!-- Subtle Atmospheric Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low/80 via-transparent to-surface-container-low/20 pointer-events-none"></div>
+<!-- Top-Left Ward Badge -->
+<div class="absolute top-6 left-6 glass-pill px-4 py-2 rounded-full flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-body-md">apartment</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold" id="ward-label">Cardiac ICU Wing — Floor 4</span>
+</div>
+<!-- Interactive 3D Hotspot Pins -->
+<button class="hotspot-pulse absolute top-[38%] left-[28%] w-8 h-8 rounded-full bg-surface-container-lowest/90 border-2 border-secondary-container flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="ICU Bay 04 — Available" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+</button>
+<button class="hotspot-pulse absolute top-[48%] left-[56%] w-8 h-8 rounded-full bg-surface-container-lowest/90 border-2 border-secondary-container flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="Ventilator Unit B — Ready" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</button>
+<button class="hotspot-pulse absolute top-[32%] left-[72%] w-8 h-8 rounded-full bg-surface-container-lowest/90 border-2 border-secondary-container flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="General Ward East — 42 Beds" type="button">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</button>
+<!-- Bottom Floating Ward Status Strip -->
+<div class="absolute bottom-6 left-6 right-6 glass-panel rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-6">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Ward Status</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-title-lg text-title-lg text-on-surface">Optimal Capacity</span>
+</div>
+</div>
+<div class="h-8 w-px bg-outline-variant/40 hidden sm:block"></div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Avg. Turnover Time</p>
+<p class="font-title-lg text-title-lg text-on-surface mt-0.5">24 mins</p>
+</div>
+<div class="h-8 w-px bg-outline-variant/40 hidden sm:block"></div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Negative Pressure Rooms</p>
+<p class="font-title-lg text-title-lg text-on-surface mt-0.5">6 / 8 Ready</p>
+</div>
+</div>
+<button class="px-6 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-md hover:bg-primary-container transition-all duration-200 active:scale-95 flex items-center gap-2" id="reserve-btn" type="button">
+<span class="material-symbols-outlined text-body-md">swap_horiz</span>
+<span>Reserve / Request Transfer</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Floating Glassmorphic Availability Panels (4 cols) -->
+<aside class="col-span-12 lg:col-span-4 space-y-5">
+<!-- Panel 1: ICU Beds -->
+<div class="glass-panel rounded-xl p-6 transition-all duration-200 hover:shadow-xl">
+<div class="flex items-center justify-between mb-3">
+<span class="px-3 py-1 rounded-full bg-primary-fixed/70 text-on-primary-fixed-variant font-label-sm text-label-sm">Critical Care</span>
+<span class="material-symbols-outlined text-primary">monitor_heart</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">14</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">/ 40</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium mt-1">ICU Beds Available</p>
+<div class="w-full h-2 rounded-full bg-surface-container-high mt-4 overflow-hidden">
+<div class="h-full rounded-full bg-primary w-[35%]"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">35% available • 26 occupied</p>
+</div>
+<!-- Panel 2: Ventilators -->
+<div class="glass-panel rounded-xl p-6 transition-all duration-200 hover:shadow-xl">
+<div class="flex items-center justify-between mb-3">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed-variant font-label-sm text-label-sm">Respiratory Support</span>
+<span class="material-symbols-outlined text-secondary">air</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">8</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">/ 12</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium mt-1">Ventilators Ready</p>
+<div class="w-full h-2 rounded-full bg-surface-container-high mt-4 overflow-hidden">
+<div class="h-full rounded-full bg-secondary w-[67%]"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">67% standby • 4 active</p>
+</div>
+<!-- Panel 3: General Beds -->
+<div class="glass-panel rounded-xl p-6 transition-all duration-200 hover:shadow-xl">
+<div class="flex items-center justify-between mb-3">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant font-label-sm text-label-sm">Inpatient</span>
+<span class="material-symbols-outlined text-tertiary">bed</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">42</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">/ 120</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium mt-1">General Beds</p>
+<div class="w-full h-2 rounded-full bg-surface-container-high mt-4 overflow-hidden">
+<div class="h-full rounded-full bg-tertiary w-[35%]"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">35% available • 78 occupied</p>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Transfer Request Toast -->
+<div class="fixed bottom-6 right-6 glass-panel rounded-xl px-5 py-3.5 flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50" id="toast">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface font-medium" id="toast-message">Transfer request initiated for St. Jude Heart Institute.</span>
+</div>
+<script>
+    const categoryTabs = document.querySelectorAll('.category-tab');
+    const wardLabel = document.getElementById('ward-label');
+    const wardNames = {
+      general: 'General Inpatient Wing — Floor 2',
+      icu: 'Cardiac ICU Wing — Floor 4',
+      ventilator: 'Respiratory & Ventilator Bay — Floor 4'
+    };
+
+    categoryTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        categoryTabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        tab.classList.remove('text-on-surface-variant');
+        wardLabel.textContent = wardNames[tab.dataset.category];
+      });
+    });
+
+    const refreshBtn = document.getElementById('refresh-btn');
+    const refreshIcon = document.getElementById('refresh-icon');
+    const lastUpdated = document.getElementById('last-updated-text');
+
+    refreshBtn.addEventListener('click', () => {
+      refreshIcon.classList.add('animate-spin');
+      setTimeout(() => {
+        refreshIcon.classList.remove('animate-spin');
+        lastUpdated.textContent = 'Last updated: Just now';
+      }, 600);
+    });
+
+    const reserveBtn = document.getElementById('reserve-btn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    const hospitalSelect = document.getElementById('hospital-select');
+
+    reserveBtn.addEventListener('click', () => {
+      const hospitalName = hospitalSelect.options[hospitalSelect.selectedIndex].text;
+      toastMessage.textContent = `Transfer request initiated for ${hospitalName}.`;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    });
+  </script>
+</body></html>

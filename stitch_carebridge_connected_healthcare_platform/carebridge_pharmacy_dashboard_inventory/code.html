@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Pharmacy &amp; Inventory</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed-dim": "#c7bfff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-secondary-container": "#006076",
+            "surface-variant": "#d1e4ff",
+            "tertiary-container": "#7269c3",
+            "tertiary-fixed": "#e4dfff",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#69d4f6",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-surface": "#001d36",
+            "primary-fixed": "#d0e4ff",
+            "primary": "#005f9e",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "tertiary": "#5a50a8",
+            "on-tertiary-container": "#fffbff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#443991",
+            "background": "#f8f9ff",
+            "on-primary-container": "#fdfcff",
+            "surface-container-highest": "#d1e4ff",
+            "primary-container": "#2d78ba",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#72dcff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#16324e",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "outline-variant": "#c1c7d2",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dbe9ff",
+            "inverse-primary": "#9dcaff",
+            "surface-container": "#e5eeff",
+            "surface": "#f8f9ff",
+            "secondary-fixed": "#b5ebff",
+            "surface-container-low": "#eef4ff",
+            "surface-bright": "#f8f9ff",
+            "on-surface-variant": "#414750",
+            "on-secondary-fixed": "#001f28",
+            "on-tertiary-fixed": "#170065",
+            "on-background": "#001d36",
+            "surface-dim": "#c2dcff",
+            "outline": "#717881",
+            "secondary": "#00677f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xl": "4rem",
+            "space-lg": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-panel {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.08);
+    }
+    .ambient-sky-bg {
+      background: linear-gradient(145deg, #eef4ff 0%, #dbe9ff 42%, #f8f9ff 100%);
+    }
+    @keyframes pulse-orb {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.18); opacity: 0.55; }
+    }
+    .hotspot-orb {
+      animation: pulse-orb 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="ambient-sky-bg text-on-surface min-h-screen antialiased overflow-x-hidden">
+<div class="flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="space-y-8">
+<!-- Brand + Clinician Header -->
+<div class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-lg" data-icon="medication">medication</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">CareBridge</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/70 border border-surface-container-lowest/80">
+<img class="w-10 h-10 rounded-full object-cover flex-shrink-0" data-alt="Portrait of Dr. Elena Vance, a confident female cardiologist and clinical pharmacy lead in a sunlit modern medical sanctuary, wearing a crisp white coat over soft sky-blue attire, natural editorial lighting, calm and authoritative expression, light-mode clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkDHD22wOu_mYZq612iT8sUXs9EFwPqh3-WpyJ2EBZbEKxqwaxHq0hoWnHmv84-1g7Ir6riXXWMZgkNQ3LUjNFe8MF9HXUWCV3DIYNrw4EYaax0Bu3a6A_wppLHeSwC40iBRDAq7lQoFeE9DU36PtOOQlTrGaFZcAalNF6GL_kvj3mIVLKHTMOgG1duJgqsTONu1UViDitiRL30u1snikwV57GJqRa1Gba3MNh1GdW"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md hover:bg-primary-container active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-base" data-icon="add">add</span>
+<span>New Consultation</span>
+</button>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Sidebar Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/80 text-primary dark:text-inverse-primary font-semibold font-label-md text-label-md hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+<span>Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="calendar_month">calendar_month</span>
+<span>Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="clinical_notes">clinical_notes</span>
+<span>Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant font-label-md text-label-md hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 p-8 lg:p-12 max-w-[1440px]">
+<!-- Top Editorial Header -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div class="space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/70 border border-surface-container-lowest text-primary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Dispensary Telemetry · Live Sync</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface tracking-tight">Pharmacy &amp; Inventory</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="glass-panel bg-surface-container-lowest/65 border border-surface-container-lowest/80 rounded-full px-5 py-2.5 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="inventory_2">inventory_2</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Active SKUs</p>
+<p class="font-title-lg text-title-lg text-on-surface">1,248</p>
+</div>
+</div>
+<div class="glass-panel bg-surface-container-lowest/65 border border-surface-container-lowest/80 rounded-full px-5 py-2.5 flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-lg" data-icon="warning">warning</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Low-Stock Alerts</p>
+<p class="font-title-lg text-title-lg text-error" id="low-stock-count">3</p>
+</div>
+</div>
+</div>
+</header>
+<!-- 12-Column Asymmetric Atmospheric Grid -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Left Column: Live Medicine Stock Levels (5 cols) -->
+<section class="col-span-12 xl:col-span-5 glass-panel bg-surface-container-lowest/65 border border-surface-container-lowest/80 rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live Medicine Stock Levels</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time dispensary inventory &amp; threshold alerts</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Auto-Sync</span>
+</div>
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant text-lg absolute left-3.5 top-1/2 -translate-y-1/2" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-low/80 border border-outline-variant/40 text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/40" id="stock-search" placeholder="Search medication, SKU, or dosage..." type="text"/>
+</div>
+<!-- Stock List -->
+<div class="space-y-3" id="stock-list">
+<!-- Item 1: Low Stock -->
+<div class="stock-item p-4 rounded-xl bg-surface-container-lowest/75 border border-surface-container-lowest flex items-center justify-between gap-4" data-name="atorvastatin 20mg">
+<div class="space-y-1 min-w-0">
+<div class="flex items-center gap-2">
+<p class="font-title-lg text-title-lg text-on-surface truncate">Atorvastatin 20mg</p>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Low Stock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: CB-4021 · <span class="stock-qty font-semibold text-error">14</span> units remaining</p>
+</div>
+<button class="update-stock-btn shrink-0 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+                Update Stock
+              </button>
+</div>
+<!-- Item 2: Low Stock -->
+<div class="stock-item p-4 rounded-xl bg-surface-container-lowest/75 border border-surface-container-lowest flex items-center justify-between gap-4" data-name="apixaban 5mg">
+<div class="space-y-1 min-w-0">
+<div class="flex items-center gap-2">
+<p class="font-title-lg text-title-lg text-on-surface truncate">Apixaban 5mg</p>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Low Stock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: CB-1189 · <span class="stock-qty font-semibold text-error">9</span> units remaining</p>
+</div>
+<button class="update-stock-btn shrink-0 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+                Update Stock
+              </button>
+</div>
+<!-- Item 3: Optimal -->
+<div class="stock-item p-4 rounded-xl bg-surface-container-lowest/75 border border-surface-container-lowest flex items-center justify-between gap-4" data-name="metoprolol succinate 50mg">
+<div class="space-y-1 min-w-0">
+<div class="flex items-center gap-2">
+<p class="font-title-lg text-title-lg text-on-surface truncate">Metoprolol Succinate 50mg</p>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Optimal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: CB-2094 · <span class="stock-qty font-semibold text-on-surface">186</span> units remaining</p>
+</div>
+<button class="update-stock-btn shrink-0 px-4 py-2 rounded-full bg-surface-container-lowest/80 border border-outline-variant/50 text-on-surface font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+                Update Stock
+              </button>
+</div>
+<!-- Item 4: Low Stock -->
+<div class="stock-item p-4 rounded-xl bg-surface-container-lowest/75 border border-surface-container-lowest flex items-center justify-between gap-4" data-name="lisinopril 10mg">
+<div class="space-y-1 min-w-0">
+<div class="flex items-center gap-2">
+<p class="font-title-lg text-title-lg text-on-surface truncate">Lisinopril 10mg</p>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Low Stock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: CB-3310 · <span class="stock-qty font-semibold text-error">18</span> units remaining</p>
+</div>
+<button class="update-stock-btn shrink-0 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+                Update Stock
+              </button>
+</div>
+</div>
+</section>
+<!-- Center Column: 3D Pharmaceutical Visualization (3 cols) -->
+<section class="col-span-12 xl:col-span-3 flex flex-col gap-6">
+<div class="relative rounded-xl overflow-hidden glass-panel bg-surface-container-lowest/55 border border-surface-container-lowest/80 p-4">
+<div class="relative rounded-xl overflow-hidden bg-surface-container-low/60">
+<img class="w-full h-[360px] object-cover" data-alt="Clean, realistic 3D pharmaceutical visualization featuring translucent sky-blue and frosted white capsules, a precision glass vial, and subtle molecular lattice structures floating in a sunlit, atmospheric light-mode clinical space. Soft sky-blue gradient backdrop, high-key studio lighting, glassmorphic reflections, minimal editorial healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGyEjMl5CxBUujRnr0AsmGjN9KK43LfYClT-Ey4Zq2e6q2Db6vEBk2616--62A2YjM8sYRr__cIfXmDcLXknTam4u_GM8t2mzFml1-uVoeogSNJV2EpxWEaCHaJI_Mc65jfN06E3ZRtmfVXb1kSabD6h2gu_tDD19bozHFaiGTYsXOGpVPdKYxzoRypFcAPe7YZuxjC8vKuejtuxfZVOvhwdlL6Hr-DIuXKau6JBF0"/>
+<!-- Interactive Hotspot Orbs -->
+<div class="absolute top-16 left-12 flex items-center gap-2">
+<span class="w-4 h-4 rounded-full bg-secondary-container border-2 border-surface-container-lowest hotspot-orb shadow-md"></span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md font-label-sm text-label-sm text-on-surface shadow-sm">Cold-Chain 2–8°C</span>
+</div>
+<div class="absolute bottom-14 right-8 flex items-center gap-2">
+<span class="w-4 h-4 rounded-full bg-primary-fixed-dim border-2 border-surface-container-lowest hotspot-orb shadow-md"></span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md font-label-sm text-label-sm text-on-surface shadow-sm">Batch #CB-904</span>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-between px-1">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">3D Molecular &amp; Formulation View</p>
+<p class="font-title-lg text-title-lg text-on-surface">Cardio-Vascular Compound</p>
+</div>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="view_in_ar">view_in_ar</span>
+</div>
+</div>
+<!-- Prescription Fulfillment Queue -->
+<div class="glass-panel bg-surface-container-lowest/65 border border-surface-container-lowest/80 rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Fulfillment Queue</h2>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">4 Pending</span>
+</div>
+<div class="space-y-3">
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 border border-surface-container-lowest flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">RX-88412 · M. Chen</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Apixaban 5mg · 60 tabs</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Verifying</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 border border-surface-container-lowest flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">RX-88415 · S. Patel</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Atorvastatin 20mg · 30 tabs</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Dispensing</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 border border-surface-container-lowest flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">RX-88419 · L. Gomez</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lisinopril 10mg · 90 tabs</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Queued</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Incoming Patient Availability Requests (4 cols) -->
+<section class="col-span-12 xl:col-span-4 glass-panel bg-surface-container-lowest/65 border border-surface-container-lowest/80 rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Patient Availability Requests</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Incoming pre-visit medication checks</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md font-semibold">3</span>
+</div>
+<div class="space-y-4">
+<!-- Request 1 -->
+<article class="request-card p-4 rounded-xl bg-surface-container-lowest/80 border border-surface-container-lowest space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Clara Beaumont</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Requested: <span class="font-medium text-on-surface">Rosuvastatin 10mg</span></p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">2m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pickup window: Today, 2:30 PM · Cardiology Clinic</p>
+<div class="flex items-center gap-2 pt-1">
+<button class="confirm-btn flex-1 py-2 px-3 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+                  Confirm Available
+                </button>
+<button class="alt-btn flex-1 py-2 px-3 rounded-full bg-surface-container-lowest/80 border border-outline-variant/50 text-on-surface font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+                  Suggest Alternative
+                </button>
+</div>
+</article>
+<!-- Request 2 -->
+<article class="request-card p-4 rounded-xl bg-surface-container-lowest/80 border border-surface-container-lowest space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Marcus Holloway</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Requested: <span class="font-medium text-on-surface">Apixaban 5mg</span></p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Low Stock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pickup window: Today, 4:00 PM · Telehealth Follow-up</p>
+<div class="flex items-center gap-2 pt-1">
+<button class="confirm-btn flex-1 py-2 px-3 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+                  Confirm Available
+                </button>
+<button class="alt-btn flex-1 py-2 px-3 rounded-full bg-surface-container-lowest/80 border border-outline-variant/50 text-on-surface font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+                  Suggest Alternative
+                </button>
+</div>
+</article>
+<!-- Request 3 -->
+<article class="request-card p-4 rounded-xl bg-surface-container-lowest/80 border border-surface-container-lowest space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Nadia Al-Mansoor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Requested: <span class="font-medium text-on-surface">Entresto 49/51mg</span></p>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">11m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pickup window: Tomorrow, 9:15 AM · Main Dispensary</p>
+<div class="flex items-center gap-2 pt-1">
+<button class="confirm-btn flex-1 py-2 px-3 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+                  Confirm Available
+                </button>
+<button class="alt-btn flex-1 py-2 px-3 rounded-full bg-surface-container-lowest/80 border border-outline-variant/50 text-on-surface font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+                  Suggest Alternative
+                </button>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    // Live Stock Search Filter
+    const searchInput = document.getElementById('stock-search');
+    const stockItems = document.querySelectorAll('.stock-item');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      stockItems.forEach((item) => {
+        const name = item.getAttribute('data-name') || '';
+        item.style.display = name.includes(query) ? 'flex' : 'none';
+      });
+    });
+
+    // Update Stock Micro-interaction
+    document.querySelectorAll('.update-stock-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.stock-item');
+        const qtyEl = card.querySelector('.stock-qty');
+        const currentQty = parseInt(qtyEl.textContent, 10) || 0;
+        const newQty = currentQty + 50;
+        qtyEl.textContent = newQty;
+        qtyEl.classList.remove('text-error');
+        qtyEl.classList.add('text-on-surface');
+
+        const badge = card.querySelector('span.rounded-full');
+        if (badge) {
+          badge.textContent = 'Optimal';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm';
+        }
+
+        const remainingAlerts = document.querySelectorAll('.stock-item .text-error').length;
+        document.getElementById('low-stock-count').textContent = remainingAlerts;
+      });
+    });
+
+    // Patient Request Actions
+    document.querySelectorAll('.confirm-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.request-card');
+        btn.textContent = 'Confirmed';
+        btn.classList.remove('bg-primary', 'hover:bg-primary-container');
+        btn.classList.add('bg-secondary', 'text-on-secondary');
+        const altBtn = card.querySelector('.alt-btn');
+        if (altBtn) altBtn.disabled = true;
+      });
+    });
+
+    document.querySelectorAll('.alt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Alternative Sent';
+        btn.classList.add('bg-tertiary-fixed', 'text-on-tertiary-fixed-variant');
+      });
+    });
+  </script>
+</body></html>

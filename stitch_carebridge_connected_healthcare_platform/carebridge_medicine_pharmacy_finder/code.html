@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Medicine &amp; Pharmacy Finder</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#005f9e",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#dbe9ff",
+            "inverse-surface": "#16324e",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#7269c3",
+            "secondary-fixed-dim": "#69d4f6",
+            "on-tertiary-fixed": "#170065",
+            "tertiary-fixed": "#e4dfff",
+            "on-primary-container": "#fdfcff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface": "#f8f9ff",
+            "surface-container-highest": "#d1e4ff",
+            "surface-bright": "#f8f9ff",
+            "tertiary-fixed-dim": "#c7bfff",
+            "on-secondary-fixed-variant": "#004e60",
+            "surface-variant": "#d1e4ff",
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#c2dcff",
+            "secondary": "#00677f",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#443991",
+            "outline-variant": "#c1c7d2",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "outline": "#717881",
+            "primary-fixed-dim": "#9dcaff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#00497b",
+            "secondary-fixed": "#b5ebff",
+            "on-surface": "#001d36",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#5a50a8",
+            "surface-tint": "#0062a1",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "surface-container": "#e5eeff",
+            "on-secondary-fixed": "#001f28",
+            "inverse-primary": "#9dcaff",
+            "on-background": "#001d36",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "background": "#f8f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "2rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "4rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .pin-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: currentColor;
+      opacity: 0.35;
+      animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Atmospheric Sky-Blue Background Canvas -->
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+<div class="absolute -top-40 -right-40 w-[900px] h-[900px] rounded-full bg-gradient-to-br from-secondary-fixed/50 via-primary-fixed/40 to-transparent blur-3xl"></div>
+<div class="absolute top-1/3 left-1/4 w-[700px] h-[700px] rounded-full bg-gradient-to-tr from-surface-container-high/70 via-tertiary-fixed/25 to-transparent blur-3xl"></div>
+<div class="absolute -bottom-48 right-1/4 w-[650px] h-[650px] rounded-full bg-gradient-to-t from-primary-fixed-dim/30 to-transparent blur-3xl"></div>
+</div>
+<!-- CareBridge SideNavBar (Docked Left) -->
+<aside class="fixed top-0 docked left-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="flex flex-col gap-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-md">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">cardiology</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CareBridge</span>
+</div>
+<!-- Clinician / Care Profile -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/60 backdrop-blur-md shadow-sm">
+<img alt="Clinician profile portrait" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="A serene, sunlit studio portrait of a female cardiologist in her late thirties wearing a tailored white clinical coat over a soft sky-blue blouse, smiling warmly with calm authority. Soft high-key lighting, clean minimal background in pale blue and white tones matching the CareBridge atmospheric healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjCxKh3U4kJiHT6jgRyKbRAtYl9PAFkSBlken1XdIJycJmg-8roOqOtYBsbwlQARzIsr7bjo9J-d_EMx1sBgfrA3KkfYNBMD0wxByOVrzxcEVuoVCyAsIjQKP7v8_hNTOFEO7wcyxPcCspRUsHrQGhMdppxtNmxd7JtTZTaJho5lcbjylQzxptP401CbotVIg3v_AP0VREnDJzDb_RXdKDoN0cSyLU7KXUeykq60cg"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-semibold">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Portal Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-primary dark:text-inverse-primary font-semibold bg-surface-container-lowest/70 shadow-sm hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md hover:bg-primary-container active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-on-primary">add</span>
+<span>New Consultation</span>
+</button>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas (1440px Desktop Optimized) -->
+<main class="pl-64 min-h-screen">
+<div class="max-w-[1176px] mx-auto px-10 py-10 flex flex-col gap-8">
+<!-- Editorial Header & Active Prescriptions Quick-Fill -->
+<header class="grid grid-cols-12 gap-6 items-end">
+<div class="col-span-7 flex flex-col gap-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed-variant w-fit">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm">Patient Experience · Live Pharmacy Network</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface">Medicine Finder</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Locate verified prescription inventory, compare real-time copay pricing, and reserve pickup or courier delivery across nearby clinical pharmacies.
+          </p>
+</div>
+<!-- Floating 'Active Prescriptions' Quick-Fill Panel -->
+<div class="col-span-5">
+<div class="rounded-xl bg-surface-container-lowest/70 backdrop-blur-xl p-5 shadow-lg border border-surface-container-lowest/80 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">prescriptions</span>
+<span class="font-title-lg text-title-lg text-on-surface">Active Prescriptions</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed/60 px-2.5 py-1 rounded-full">3 Ready to Fill</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select a prescribed medication to check live stock:</p>
+<div class="flex flex-wrap gap-2" id="quick-fill-group">
+<button class="quick-fill-btn px-3.5 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container active:scale-95 transition-all duration-200 flex items-center gap-1.5" data-med="Rosuvastatin 10mg" type="button">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 16px;">medication</span>
+<span>Rosuvastatin 10mg</span>
+</button>
+<button class="quick-fill-btn px-3.5 py-2 rounded-full bg-surface-container-low/90 text-on-surface font-label-md text-label-md hover:bg-primary-fixed/70 active:scale-95 transition-all duration-200 flex items-center gap-1.5" data-med="Apixaban 5mg" type="button">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">medication</span>
+<span>Apixaban 5mg</span>
+</button>
+<button class="quick-fill-btn px-3.5 py-2 rounded-full bg-surface-container-low/90 text-on-surface font-label-md text-label-md hover:bg-primary-fixed/70 active:scale-95 transition-all duration-200 flex items-center gap-1.5" data-med="Metoprolol 25mg" type="button">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">medication</span>
+<span>Metoprolol 25mg</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Prominent Prescription Search Bar & Filter Chips -->
+<section class="rounded-xl bg-surface-container-lowest/75 backdrop-blur-xl p-5 shadow-lg border border-surface-container-lowest/80 flex flex-col gap-4">
+<div class="grid grid-cols-12 gap-4 items-center">
+<!-- Medication Input -->
+<div class="col-span-6 relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-primary">search</span>
+<input class="w-full pl-12 pr-4 py-3.5 rounded-full bg-surface-container-low/80 border border-outline-variant/30 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" id="med-search-input" placeholder="Search prescription, generic, or NDC..." type="text" value="Rosuvastatin 10mg"/>
+</div>
+<!-- Dosage Selector -->
+<div class="col-span-3 relative">
+<select class="w-full px-4 py-3.5 rounded-full bg-surface-container-low/80 border border-outline-variant/30 font-label-md text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" id="dosage-select">
+<option>Dosage: 10mg · 30 Tablets</option>
+<option>Dosage: 20mg · 30 Tablets</option>
+<option>Dosage: 5mg · 60 Tablets</option>
+<option>Dosage: 25mg · 30 Tablets</option>
+</select>
+</div>
+<!-- Generic / Brand Toggle -->
+<div class="col-span-3 flex items-center p-1 rounded-full bg-surface-container-low/90 border border-outline-variant/20">
+<button class="flex-1 py-2.5 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm transition-all" type="button">Generic</button>
+<button class="flex-1 py-2.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-all" type="button">Brand (Crestor)</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Filters:</span>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+<span>In Stock Nearby</span>
+</button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">schedule</span>
+<span>24-Hour Pharmacy</span>
+</button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md flex items-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">local_shipping</span>
+<span>Delivery Available</span>
+</button>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing 3 verified pharmacies within 3.0 mi</span>
+</div>
+</section>
+<!-- Main Workspace: Asymmetric 12-Column Grid (Map + Floating Pharmacy Cards) -->
+<section class="grid grid-cols-12 gap-6 items-start">
+<!-- Left 7 Columns: Clean Light-Blue Interactive Pharmacy Map -->
+<div class="col-span-7 relative rounded-xl overflow-hidden shadow-lg border border-surface-container-lowest/80 bg-surface-container-low h-[560px]">
+<img alt="San Francisco Pharmacy Map" class="w-full h-full object-cover opacity-85" data-alt="A clean, minimalist light-mode vector-style city map of San Francisco in soft sky-blue, pale ice-blue, and crisp white tones. Subtle street grids, calm bay water in soft azure, and minimal topographic lines, designed as an atmospheric healthcare map backdrop." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0PNJdt7DZ33mZSrBW9EjFa-uRdsRC3lNICo_SSzefve2OmXJdwz7eYatlB8uIG67nA8fbTHVhmE9-7gvLe6aNvg3vEIdp0ttMMwbFnjICojKsCqPnPYmRdpmCo7mEsHsE32AdG5VbTbKT8RJ7UWCyG8cFuE6V-lwficGe9TTFeEn9e0LlWPbNKntdGyv2AdQX4TPPobxv30x72p3MRYhZJ7H-T9yexIu_aIO1k_TR"/>
+<!-- Soft Atmospheric Map Tint -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-fixed/20 via-transparent to-surface-container-lowest/30 pointer-events-none"></div>
+<!-- Top-Left Floating Map Legend -->
+<div class="absolute top-5 left-5 px-4 py-2.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-xl shadow-md border border-surface-container-lowest/70 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">my_location</span>
+<span class="font-label-md text-label-md text-on-surface">San Francisco · Pacific Heights</span>
+</div>
+<!-- Interactive Glowing Pharmacy Pins -->
+<!-- Pin 1: CarePlus Pharmacy (In Stock) -->
+<button class="map-pin absolute top-[32%] left-[38%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1.5 focus:outline-none" data-pharmacy="careplus" type="button">
+<div class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 group-hover:scale-105 transition-transform">
+<span class="font-semibold text-primary">CarePlus</span>
+<span class="text-on-surface-variant">0.4 mi</span>
+</div>
+<div class="relative w-5 h-5 rounded-full bg-primary text-primary pin-pulse border-2 border-surface-container-lowest shadow-lg"></div>
+</button>
+<!-- Pin 2: Mercy Apothecary (Low Stock) -->
+<button class="map-pin absolute top-[58%] left-[62%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1.5 focus:outline-none" data-pharmacy="mercy" type="button">
+<div class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 group-hover:scale-105 transition-transform">
+<span class="font-semibold text-secondary">Mercy</span>
+<span class="text-on-surface-variant">1.2 mi</span>
+</div>
+<div class="relative w-5 h-5 rounded-full bg-secondary text-secondary pin-pulse border-2 border-surface-container-lowest shadow-lg"></div>
+</button>
+<!-- Pin 3: St. Jude Dispensary (Out of Stock) -->
+<button class="map-pin absolute top-[72%] left-[28%] -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center gap-1.5 focus:outline-none" data-pharmacy="stjude" type="button">
+<div class="px-3 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md shadow-md text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 group-hover:scale-105 transition-transform">
+<span class="font-semibold text-on-surface-variant">St. Jude</span>
+<span class="text-on-surface-variant">2.1 mi</span>
+</div>
+<div class="relative w-4 h-4 rounded-full bg-outline border-2 border-surface-container-lowest shadow-md"></div>
+</button>
+<!-- Bottom-Right Map Controls -->
+<div class="absolute bottom-5 right-5 flex flex-col gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container-lowest/85 backdrop-blur-xl shadow-md flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-lowest/85 backdrop-blur-xl shadow-md flex items-center justify-center text-on-surface hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</div>
+<!-- Right 5 Columns: Floating Pharmacy Result Cards -->
+<div class="col-span-5 flex flex-col gap-4">
+<!-- Card 1: CarePlus Pharmacy (In Stock) -->
+<article class="pharmacy-card rounded-xl bg-surface-container-lowest/80 backdrop-blur-xl p-5 shadow-lg border border-primary/30 flex flex-col gap-3.5 transition-all duration-200" id="card-careplus">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-title-lg text-title-lg text-on-surface">CarePlus Pharmacy</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">In Stock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">1840 Fillmore St · 0.4 mi away · Open 24h</p>
+</div>
+<div class="text-right">
+<p class="font-headline-sm text-headline-sm text-primary">$12.00</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Est. Copay</p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-2 px-3 rounded-lg bg-surface-container-low/70">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">storefront</span>
+<span>Pickup in 15 min</span>
+</div>
+<span class="text-outline-variant">·</span>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-secondary" style="font-size: 18px;">local_shipping</span>
+<span>Delivery 2:30 PM</span>
+</div>
+</div>
+<button class="reserve-btn w-full py-2.5 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md hover:bg-primary-container active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 18px;">check_circle</span>
+<span>Reserve Medication</span>
+</button>
+</article>
+<!-- Card 2: Mercy Apothecary (Low Stock) -->
+<article class="pharmacy-card rounded-xl bg-surface-container-lowest/70 backdrop-blur-xl p-5 shadow-lg border border-surface-container-lowest/80 flex flex-col gap-3.5 transition-all duration-200" id="card-mercy">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-title-lg text-title-lg text-on-surface">Mercy Apothecary</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Low Stock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">2215 Bush St · 1.2 mi away · Closes 9 PM</p>
+</div>
+<div class="text-right">
+<p class="font-headline-sm text-headline-sm text-on-surface">$14.50</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Est. Copay</p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-2 px-3 rounded-lg bg-surface-container-low/70">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">storefront</span>
+<span>Pickup in 25 min</span>
+</div>
+<span class="text-outline-variant">·</span>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 18px;">inventory_2</span>
+<span>3 packs left</span>
+</div>
+</div>
+<button class="reserve-btn w-full py-2.5 px-4 rounded-full bg-surface-container-lowest/90 text-on-surface border border-outline-variant/40 font-label-md text-label-md hover:bg-primary-fixed/50 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">bookmark_add</span>
+<span>Reserve Medication</span>
+</button>
+</article>
+<!-- Card 3: St. Jude Dispensary (Out of Stock) -->
+<article class="pharmacy-card rounded-xl bg-surface-container-lowest/60 backdrop-blur-xl p-5 shadow-md border border-surface-container-lowest/70 flex flex-col gap-3.5 transition-all duration-200" id="card-stjude">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-title-lg text-title-lg text-on-surface">St. Jude Dispensary</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Out of Stock</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">900 Van Ness Ave · 2.1 mi away · Open 24h</p>
+</div>
+<div class="text-right">
+<p class="font-headline-sm text-headline-sm text-on-surface-variant">$11.80</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Est. Copay</p>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-full bg-surface-container-low text-primary font-label-md text-label-md hover:bg-primary-fixed/60 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">notifications_active</span>
+<span>Request Availability Check</span>
+</button>
+</article>
+</div>
+</section>
+</div>
+</main>
+<script>
+    // Quick-fill prescription pills interaction
+    const quickFillBtns = document.querySelectorAll('.quick-fill-btn');
+    const searchInput = document.getElementById('med-search-input');
+
+    quickFillBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const medName = btn.getAttribute('data-med');
+        searchInput.value = medName;
+
+        quickFillBtns.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          b.classList.add('bg-surface-container-low/90', 'text-on-surface');
+          const icon = b.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.classList.remove('text-on-primary');
+            icon.classList.add('text-primary');
+          }
+        });
+
+        btn.classList.remove('bg-surface-container-low/90', 'text-on-surface');
+        btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        const activeIcon = btn.querySelector('.material-symbols-outlined');
+        if (activeIcon) {
+          activeIcon.classList.remove('text-primary');
+          activeIcon.classList.add('text-on-primary');
+        }
+      });
+    });
+
+    // Reserve medication button micro-interaction
+    document.querySelectorAll('.reserve-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const spanText = btn.querySelector('span:last-child');
+        if (spanText.textContent === 'Reserve Medication') {
+          spanText.textContent = 'Reserved · Ready Soon';
+          btn.classList.remove('bg-surface-container-lowest/90', 'text-on-surface');
+          btn.classList.add('bg-secondary', 'text-on-secondary');
+        }
+      });
+    });
+  </script>
+</body></html>

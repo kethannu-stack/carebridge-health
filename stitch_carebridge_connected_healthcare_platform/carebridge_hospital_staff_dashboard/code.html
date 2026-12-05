@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Hospital Operations &amp; Clinical Command</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed-dim": "#c7bfff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-secondary-container": "#006076",
+            "surface-variant": "#d1e4ff",
+            "tertiary-container": "#7269c3",
+            "tertiary-fixed": "#e4dfff",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#69d4f6",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-surface": "#001d36",
+            "primary-fixed": "#d0e4ff",
+            "primary": "#005f9e",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "tertiary": "#5a50a8",
+            "on-tertiary-container": "#fffbff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#443991",
+            "background": "#f8f9ff",
+            "on-primary-container": "#fdfcff",
+            "surface-container-highest": "#d1e4ff",
+            "primary-container": "#2d78ba",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-container": "#72dcff",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#16324e",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "outline-variant": "#c1c7d2",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dbe9ff",
+            "inverse-primary": "#9dcaff",
+            "surface-container": "#e5eeff",
+            "surface": "#f8f9ff",
+            "secondary-fixed": "#b5ebff",
+            "surface-container-low": "#eef4ff",
+            "surface-bright": "#f8f9ff",
+            "on-surface-variant": "#414750",
+            "on-secondary-fixed": "#001f28",
+            "on-tertiary-fixed": "#170065",
+            "on-background": "#001d36",
+            "surface-dim": "#c2dcff",
+            "outline": "#717881",
+            "secondary": "#00677f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xl": "4rem",
+            "space-lg": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.08);
+    }
+    .glass-panel-subtle {
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 32px -10px rgba(16, 45, 73, 0.06);
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.9); opacity: 0.85; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .telemetry-pulse::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: rgba(105, 212, 246, 0.6);
+      animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface-dim via-surface-container-low to-surface text-on-surface min-h-screen antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar (Portal Sidebar) -->
+<aside class="fixed top-0 docked left-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="space-y-8">
+<!-- Brand Anchor -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-md">
+<span class="material-symbols-outlined text-[20px]">local_hospital</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CareBridge</span>
+</div>
+<!-- Clinician Profile Header -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/70 shadow-sm">
+<img alt="Clinician profile portrait" class="w-10 h-10 rounded-full object-cover" data-alt="A warm, editorial portrait of Dr. Elena Vance, a female cardiologist in her late thirties wearing a crisp white clinical coat over a soft sky-blue blouse, illuminated by natural sunlit hospital atrium lighting with a serene, confident expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2b7bCtX0w_KJmQj7MS1ou1kwmKTyBMPRlHYiKuUuFH_juGwkS4TcYNcbgPK09FDSMIvLDndM324R25fjUuo3eoS1-6Sg8jDhVWYRsJid_HmYW45oWR5N89EF4AGesM9UjoH4gkma9xogTtVS9DXEC8mkYPcwZL-C3luekD8HFL5NGfIqyEl1gJh9W2NmvGQ9jG_4UQgeX1B6MLg1CAzuf0vAOn42GPs-QfMNx88hy"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Sidebar Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/80 shadow-sm text-primary dark:text-inverse-primary font-semibold transition-all duration-200 active:scale-98" href="#overview">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#anatomy">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#appointments">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#notes">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA & Sign Out -->
+<div class="space-y-4">
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-md hover:bg-primary-container transition-all duration-200 active:scale-98 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Consultation</span>
+</button>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#signout">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Desktop Canvas (1440px optimized) -->
+<main class="ml-64 min-h-screen px-8 py-8 max-w-[1184px] mx-auto">
+<!-- Top Editorial Header & Interactive Action Bar -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+<div class="space-y-2">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/70 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-secondary-container">Campus Telemetry Live • 99.98% Uptime</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface">Hospital Operations</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Real-time clinical capacity, campus telemetry, and surgical coordination across all CareBridge wings.</p>
+</div>
+<!-- Interactive Action Buttons -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-5 py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md hover:bg-primary-container transition-all duration-200 active:scale-95 flex items-center gap-2" onclick="triggerActionToast('Bed Management Console opened')" type="button">
+<span class="material-symbols-outlined text-[18px]">bed</span>
+<span>Bed Management</span>
+</button>
+<button class="px-5 py-2.5 rounded-full glass-panel text-on-surface font-label-md text-label-md hover:bg-surface-container-lowest/90 transition-all duration-200 active:scale-95 flex items-center gap-2" onclick="triggerActionToast('SOS Console prioritized')" type="button">
+<span class="material-symbols-outlined text-[18px] text-error">emergency</span>
+<span>SOS Console</span>
+</button>
+<button class="px-5 py-2.5 rounded-full glass-panel text-on-surface font-label-md text-label-md hover:bg-surface-container-lowest/90 transition-all duration-200 active:scale-95 flex items-center gap-2" onclick="triggerActionToast('Discharge Queue synced')" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">assignment_turned_in</span>
+<span>Discharge Queue</span>
+</button>
+</div>
+</header>
+<!-- Bento & Asymmetric Hero Grid -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Central Hero: 3D Architectural Visualization of Modern Glass Hospital Campus (8 cols) -->
+<section class="col-span-12 xl:col-span-8 relative rounded-xl overflow-hidden glass-panel p-2">
+<div class="relative rounded-lg overflow-hidden h-[440px]">
+<img alt="CareBridge 3D Glass Hospital Campus" class="w-full h-full object-cover" data-alt="A photorealistic 3D architectural visualization of a modern, sunlit glass hospital campus surrounded by tranquil reflecting pools and manicured greenery. The building features curving sky-blue tinted glass facades, airy cantilevered terraces, and soft atmospheric morning light, matching a serene editorial healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8tpDeUa2xdbDMvpRpLFV2jed26fucdHB_--zpo12p2gvjjw9q-m-bhQMMa4ca_Ari3e5HgXZ0VT6kxW891O785Ld9hZjHURMt4SV-EceB-scyL9j_3VXvAYgbRJpEpLRs_4nglH1QAWEZuviaoXr5KNH_haeqxCrw1ZnzcdHdutqbRTpiuzgAySLT6w6UO_6FYy7KeU70l9soFVHyLqw8yKW-DLzZQuKFiCHdDGoN"/>
+<!-- Subtle Atmospheric Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 via-transparent to-transparent pointer-events-none"></div>
+<!-- Telemetry Hotspot 1: Cardiology Wing -->
+<div class="absolute top-12 left-12 glass-panel-subtle rounded-xl px-4 py-3 flex items-center gap-3">
+<div class="relative w-3 h-3 rounded-full bg-secondary-fixed-dim telemetry-pulse"></div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Wing A • Cardiology</p>
+<p class="font-label-md text-label-md text-on-surface font-semibold">21.4°C • Laminar Airflow</p>
+</div>
+</div>
+<!-- Telemetry Hotspot 2: Trauma & ER -->
+<div class="absolute top-28 right-12 glass-panel-subtle rounded-xl px-4 py-3 flex items-center gap-3">
+<div class="relative w-3 h-3 rounded-full bg-primary-fixed-dim telemetry-pulse"></div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Wing B • Trauma &amp; ER</p>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Helipad Clear • 4 Bays Open</p>
+</div>
+</div>
+<!-- Bottom Campus Summary Strip -->
+<div class="absolute bottom-4 left-4 right-4 glass-panel rounded-xl px-5 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[22px]">domain</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">CareBridge Main Medical Atrium</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">3D Digital Twin • Structural &amp; Environmental Telemetry</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">All Systems Nominal</span>
+</div>
+</div>
+</section>
+<!-- Right Column: Live Hospital Capacity & Active SOS Alerts (4 cols) -->
+<div class="col-span-12 xl:col-span-4 space-y-6">
+<!-- Floating Panel: Live Hospital Capacity -->
+<section class="glass-panel rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface">Live Hospital Capacity</h2>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">76% Total</span>
+</div>
+<div class="space-y-4">
+<!-- ICU -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-baseline">
+<span class="font-label-md text-label-md text-on-surface">ICU Occupancy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">42 / 50 Beds (84%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 84%"></div>
+</div>
+</div>
+<!-- General Ward -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-baseline">
+<span class="font-label-md text-label-md text-on-surface">General Ward</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">152 / 200 Beds (76%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 76%"></div>
+</div>
+</div>
+<!-- ER Occupancy -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-baseline">
+<span class="font-label-md text-label-md text-on-surface">ER Occupancy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">27 / 40 Bays (68%)</span>
+</div>
+<div class="h-2 w-full rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 68%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Panel: Active SOS Alerts -->
+<section class="glass-panel rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-error text-[22px]">notifications_active</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Active SOS Alerts</h2>
+</div>
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold" id="sos-count-badge">3 Active</span>
+</div>
+<div class="space-y-3" id="sos-list">
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 flex items-center justify-between gap-3 transition-all duration-200">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">ICU Bed 14 • SpO2 Drop</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">2 mins ago • Wing A</p>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-all duration-200 active:scale-95" onclick="acknowledgeAlert(this)" type="button">Acknowledge</button>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/75 flex items-center justify-between gap-3 transition-all duration-200">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">ER Bay 03 • Rapid Response</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">5 mins ago • Trauma</p>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-all duration-200 active:scale-95" onclick="acknowledgeAlert(this)" type="button">Acknowledge</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom Row: Today's OPD & Surgical Schedule (7 cols) + Pending Referrals (5 cols) -->
+<section class="col-span-12 xl:col-span-7 glass-panel rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Today's OPD &amp; Surgical Schedule</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">14 procedures &amp; 68 outpatient consultations scheduled</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">OR Suites 1–4</span>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-primary font-semibold w-16">09:30</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Mitral Valve Repair • OR Suite 2</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lead: Dr. Elena Vance • Cardiology</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">In Progress</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-primary font-semibold w-16">11:15</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Cardiology OPD Block B</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">12 Follow-up Patients • Atrium Level 2</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Upcoming</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-primary font-semibold w-16">14:00</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Coronary Angiography • Cath Lab 1</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lead: Dr. Marcus Chen • Interventional</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Pre-Op Ready</span>
+</div>
+</div>
+</section>
+<!-- Floating Panel: Pending Referrals -->
+<section class="col-span-12 xl:col-span-5 glass-panel rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Pending Referrals</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Awaiting specialist triage</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">5 New</span>
+</div>
+<div class="space-y-3">
+<div class="p-4 rounded-xl bg-surface-container-lowest/75 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Arthur Pendelton • 64M</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Atrial Fibrillation • From St. Jude Clinic</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Urgent</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/75 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Clara Lindqvist • 51F</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Post-Op Echo Review • Internal</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Routine</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/75 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">David Okafor • 72M</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Thoracic Consult • Wing B</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Routine</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Subtle Action Toast -->
+<div class="fixed bottom-6 right-8 glass-panel rounded-full px-5 py-3 flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50" id="action-toast">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface" id="action-toast-text">Action completed</span>
+</div>
+</main>
+<script>
+    let activeSosCount = 3;
+
+    function acknowledgeAlert(btn) {
+      const card = btn.closest('div');
+      btn.textContent = 'Acknowledged';
+      btn.disabled = true;
+      btn.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-container');
+      btn.classList.add('bg-surface-container', 'text-on-surface-variant');
+      card.classList.add('opacity-60');
+
+      if (activeSosCount > 0) {
+        activeSosCount--;
+        const badge = document.getElementById('sos-count-badge');
+        badge.textContent = activeSosCount + ' Active';
+        if (activeSosCount === 0) {
+          badge.classList.remove('bg-error-container', 'text-on-error-container');
+          badge.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed');
+        }
+      }
+      triggerActionToast('SOS alert acknowledged and logged');
+    }
+
+    let toastTimer;
+    function triggerActionToast(message) {
+      const toast = document.getElementById('action-toast');
+      const text = document.getElementById('action-toast-text');
+      text.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2600);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Patient Health Passport</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "tertiary": "#5a50a8",
+            "surface-container-high": "#dbe9ff",
+            "secondary-fixed": "#b5ebff",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#d1e4ff",
+            "secondary": "#00677f",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "background": "#f8f9ff",
+            "surface-dim": "#c2dcff",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#e4dfff",
+            "on-surface": "#001d36",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed": "#170065",
+            "primary": "#005f9e",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-primary": "#ffffff",
+            "outline": "#717881",
+            "secondary-fixed-dim": "#69d4f6",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d1e4ff",
+            "outline-variant": "#c1c7d2",
+            "inverse-primary": "#9dcaff",
+            "on-tertiary-fixed-variant": "#443991",
+            "inverse-surface": "#16324e",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#001f28",
+            "surface": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-primary-container": "#fdfcff",
+            "on-background": "#001d36",
+            "tertiary-fixed-dim": "#c7bfff",
+            "tertiary-container": "#7269c3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "4rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .sky-canvas {
+      background: linear-gradient(155deg, #B8DDF4 0%, #D9EEFA 45%, #F4FAFD 100%);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    @keyframes nodePulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.75;
+      }
+      50% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+    .diagnostic-pulse {
+      animation: nodePulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="sky-canvas text-on-surface font-body-md text-body-md min-h-screen overflow-x-hidden antialiased">
+<div class="flex min-h-screen w-full">
+<!-- CareBridge SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="flex flex-col gap-8">
+<!-- Brand & Clinician Header -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">cardiology</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CareBridge</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/60 border border-surface-container-lowest/80">
+<img alt="Clinician profile portrait" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Warm, sunlit editorial portrait of Dr. Elena Vance, a female cardiologist in her late thirties wearing a crisp white clinical coat over soft sky-blue attire, set against a bright, airy medical sanctuary background with soft natural window lighting and calm clinical authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9XnvxCB-WI9E095hdV4-g5MbzNsatWNIiWuYFZqoE6rG3ZZx2KCQ0Cyq6-vhj5f0cMh4MYOBTmNew2zd2gxF9yc6T3Ln4alYK9cM86c10UYJDQMxRWKEV9gP5bthXBHFIOVce39Qag3_Esq-O04oOc7SnLkJvEAm3mUVYfS7xTgBtztOkshLV6o9J17b3a-qbvaKRexbT2sSzz9Hqhu1xP7ynKuCiR8BHP0nepAz6"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-2.5 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md hover:bg-primary-container active:scale-98 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Consultation</span>
+</button>
+<!-- Navigation Tabs -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md bg-surface-container-lowest/80 text-primary dark:text-inverse-primary font-semibold shadow-sm hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span>Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span>Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col justify-between px-8 py-8 relative">
+<!-- Top Header & Action Bar -->
+<header class="flex items-start justify-between gap-6 z-20">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2.5">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest/70 text-primary font-label-sm text-label-sm border border-surface-container-lowest">Verified Health Passport</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Last synced 4 mins ago</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Patient Health Passport</h1>
+</div>
+<!-- Top-Right Action Bar -->
+<div class="flex items-center gap-2.5 flex-wrap justify-end">
+<button class="glass-pill px-4 py-2.5 rounded-full font-label-md text-label-md text-on-surface flex items-center gap-2 hover:bg-surface-container-lowest transition-all duration-200 active:scale-95" onclick="openQrModal()" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">qr_code_2</span>
+<span>Emergency QR</span>
+</button>
+<button class="px-4 py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-2 shadow-md hover:bg-primary-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share Access</span>
+</button>
+<button class="glass-pill px-4 py-2.5 rounded-full font-label-md text-label-md text-on-surface flex items-center gap-2 hover:bg-surface-container-lowest transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span>
+<span>Edit Profile</span>
+</button>
+<button class="px-4 py-2.5 rounded-full bg-error-container/70 text-on-error-container font-label-md text-label-md flex items-center gap-2 border border-error/15 hover:bg-error-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span>Revoke Access</span>
+</button>
+</div>
+</header>
+<!-- Atmospheric 3D Anatomical Centerpiece & Floating Glassmorphic Panels -->
+<section class="relative flex-1 grid grid-cols-12 gap-6 items-center my-4 min-h-[680px]">
+<!-- Left Column Panels (Cols 1-4) -->
+<div class="col-span-4 flex flex-col gap-6 z-20">
+<!-- Panel 1: Identity & Blood Type -->
+<div class="glass-panel rounded-xl p-6 flex flex-col gap-5">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<img alt="Patient portrait" class="w-12 h-12 rounded-full object-cover border-2 border-surface-container-lowest shadow-sm" data-alt="Minimalist editorial portrait of Maya Lin, a 34-year-old woman with a serene expression, soft natural daylight, and a light sky-blue atmospheric background matching the CareBridge healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHTThr6TGS_mgjAxATIPO9HwyCZFhmiyncuBw5qWTsnnmmOXfoHJ46YQNjNN85rLziv-MrfACA-xaHhYSJ1bDi8Ql1xB8N0_sMU4LQ5D1VIDbps8HQzjjfM_xgVDf-cHmGiXWHOzCZmIUX236KRdXXIKjuBIZ1i27pt89C41Vr25lyDWtmj9GVFr7bYTKHIraItWAYoJTKXV_6z0AArpeu17ITqU8rVgjpfiqoxn3G"/>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Maya Lin</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: CB-88492</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-semibold">O+ Positive</span>
+</div>
+<div class="grid grid-cols-3 gap-3 pt-2 border-t border-on-surface/5">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Age</p>
+<p class="font-title-lg text-title-lg text-on-surface">34</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sex</p>
+<p class="font-title-lg text-title-lg text-on-surface">Female</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Organ Donor</p>
+<p class="font-title-lg text-title-lg text-secondary">Yes</p>
+</div>
+</div>
+</div>
+<!-- Panel 2: Allergies & Alerts -->
+<div class="glass-panel rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-error">warning</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Allergies &amp; Alerts</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/80 text-on-error-container font-label-sm text-label-sm">2 Critical</span>
+</div>
+<div class="flex flex-wrap gap-2.5">
+<div class="px-3.5 py-2 rounded-full bg-error-container/60 border border-error/15 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-md text-label-md text-on-error-container font-semibold">Penicillin</span>
+<span class="font-label-sm text-label-sm text-on-error-container/80">Anaphylaxis</span>
+</div>
+<div class="px-3.5 py-2 rounded-full bg-error-container/60 border border-error/15 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-md text-label-md text-on-error-container font-semibold">Latex</span>
+<span class="font-label-sm text-label-sm text-on-error-container/80">Moderate</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Centerpiece: Translucent 3D Anatomical Human-Body Illustration (Cols 5-8) -->
+<div class="col-span-4 relative flex items-center justify-center h-full min-h-[620px] z-10">
+<!-- Subtle Atmospheric Halo -->
+<div class="absolute w-96 h-96 rounded-full bg-surface-container-lowest/40 blur-3xl pointer-events-none"></div>
+<!-- 3D Anatomical Body Render -->
+<div class="relative w-full max-w-[380px] flex items-center justify-center">
+<img alt="3D Anatomical Human Body Illustration" class="w-full h-auto max-h-[600px] object-contain drop-shadow-2xl select-none" data-alt="A large, translucent 3D anatomical human-body glass sculpture illustration floating in a serene sky-blue atmospheric gradient from #B8DDF4 to #F4FAFD. Soft internal bioluminescent cyan and sapphire-blue highlights illuminate the heart and vascular pathways. Editorial minimalism, ultra-clean studio lighting, high-key medical art direction." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRCMlQFf_agYTvbvv4OUUexAlwM_sQiTaURUN-IJHG7DsWjjMb8DSfidesfFX1aUhhyP3tI3FknBr9fWdoPyAYP9-MSO_9AgUGyMtcalT2r2AJltFTYcojpB5wIkE2zXvJXHtVGH5-PBpk-UBWazM1-ZpR4DJctZyOCwiU8e7mmwfW6eV63BBCK0yg0jTv8htX1UKRO-GTanB_Uj7EEpIh434cbkgSJpZr4E6II0w1"/>
+<!-- Diagnostic Node 1: Cardiac / Heart -->
+<button aria-label="Cardiac Diagnostic Node" class="group absolute top-[31%] left-[52%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center focus:outline-none" onclick="selectNode('cardiac')" type="button">
+<span class="diagnostic-pulse absolute w-8 h-8 rounded-full bg-secondary-container"></span>
+<span class="relative w-4 h-4 rounded-full bg-surface-container-lowest border-2 border-primary shadow-md group-hover:scale-125 transition-transform"></span>
+<span class="glass-pill absolute left-7 whitespace-nowrap px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface shadow-sm opacity-95 group-hover:opacity-100">
+                Heart · 68 bpm
+              </span>
+</button>
+<!-- Diagnostic Node 2: Pulmonary / Lungs -->
+<button aria-label="Pulmonary Diagnostic Node" class="group absolute top-[28%] left-[41%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center focus:outline-none" onclick="selectNode('pulmonary')" type="button">
+<span class="diagnostic-pulse absolute w-7 h-7 rounded-full bg-secondary-fixed-dim" style="animation-delay: 0.9s;"></span>
+<span class="relative w-3.5 h-3.5 rounded-full bg-surface-container-lowest border-2 border-secondary shadow-md group-hover:scale-125 transition-transform"></span>
+</button>
+<!-- Diagnostic Node 3: Vascular / Systemic -->
+<button aria-label="Vascular Diagnostic Node" class="group absolute top-[48%] left-[49%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center focus:outline-none" onclick="selectNode('vascular')" type="button">
+<span class="diagnostic-pulse absolute w-7 h-7 rounded-full bg-tertiary-fixed-dim" style="animation-delay: 1.6s;"></span>
+<span class="relative w-3.5 h-3.5 rounded-full bg-surface-container-lowest border-2 border-tertiary shadow-md group-hover:scale-125 transition-transform"></span>
+</button>
+</div>
+</div>
+<!-- Right Column Panels (Cols 9-12) -->
+<div class="col-span-4 flex flex-col gap-6 z-20">
+<!-- Panel 3: Active Conditions & Medications -->
+<div class="glass-panel rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">medication</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Conditions &amp; Medications</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed/80 text-on-primary-fixed font-label-sm text-label-sm">Active</span>
+</div>
+<div class="flex flex-col divide-y divide-on-surface/5">
+<div class="pb-3 flex items-start justify-between gap-3">
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Mild Arrhythmia</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monitored · Sinus rhythm stable</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed font-label-sm text-label-sm shrink-0">Controlled</span>
+</div>
+<div class="pt-3 flex items-start justify-between gap-3">
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Atorvastatin 10mg</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Once daily · Evening</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">Rx Active</span>
+</div>
+</div>
+</div>
+<!-- Panel 4: Recent Lab & Imaging Summary -->
+<div class="glass-panel rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">biotech</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Recent Lab &amp; Imaging</h2>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-3">
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/55 border border-surface-container-lowest/80 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/60 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">ecg_heart</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">12-Lead ECG</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Oct 14 · 68 bpm</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed font-label-sm text-label-sm">Normal</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-lowest/55 border border-surface-container-lowest/80 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-tertiary-fixed/60 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">science</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Lipid Panel</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Oct 02 · LDL 92 mg/dL</p>
+</div>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed/70 text-on-primary-fixed font-label-sm text-label-sm">Optimal</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Subtle Bottom Status Strip -->
+<footer class="flex items-center justify-between pt-2 text-on-surface-variant font-label-sm text-label-sm z-20">
+<span>CareBridge Encrypted Health Passport · HIPAA &amp; FHIR Compliant</span>
+<span id="node-status">Active Focus: Cardiac &amp; Vascular Telemetry</span>
+</footer>
+</main>
+</div>
+<!-- Emergency QR Modal (Lightweight Interactive Micro-interaction) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/20 backdrop-blur-sm p-6" id="qr-modal">
+<div class="glass-panel rounded-xl max-w-sm w-full p-6 flex flex-col items-center gap-4 text-center">
+<div class="w-full flex items-center justify-between">
+<span class="font-title-lg text-title-lg text-on-surface">Emergency QR</span>
+<button class="w-8 h-8 rounded-full bg-surface-container-lowest/70 flex items-center justify-center text-on-surface-variant hover:text-on-surface" onclick="closeQrModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="w-44 h-44 rounded-xl bg-surface-container-lowest p-4 flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[120px] text-on-surface">qr_code_2</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Scan to access Maya Lin's critical allergies (Penicillin, Latex) and O+ Positive blood type.
+      </p>
+<button class="w-full py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md" onclick="closeQrModal()" type="button">
+        Done
+      </button>
+</div>
+</div>
+<script>
+    function selectNode(system) {
+      const statusEl = document.getElementById('node-status');
+      const labels = {
+        cardiac: 'Active Focus: Cardiac Telemetry · 68 bpm (Sinus Rhythm)',
+        pulmonary: 'Active Focus: Pulmonary Function · SpO2 99%',
+        vascular: 'Active Focus: Vascular & Lipid Profile · LDL 92 mg/dL'
+      };
+      if (statusEl && labels[system]) {
+        statusEl.textContent = labels[system];
+      }
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body></html>

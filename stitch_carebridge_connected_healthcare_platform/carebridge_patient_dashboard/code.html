@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Patient Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "tertiary": "#5a50a8",
+            "surface-container-high": "#dbe9ff",
+            "secondary-fixed": "#b5ebff",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#d1e4ff",
+            "secondary": "#00677f",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "background": "#f8f9ff",
+            "surface-dim": "#c2dcff",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#e4dfff",
+            "on-surface": "#001d36",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed": "#170065",
+            "primary": "#005f9e",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-primary": "#ffffff",
+            "outline": "#717881",
+            "secondary-fixed-dim": "#69d4f6",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d1e4ff",
+            "outline-variant": "#c1c7d2",
+            "inverse-primary": "#9dcaff",
+            "on-tertiary-fixed-variant": "#443991",
+            "inverse-surface": "#16324e",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#001f28",
+            "surface": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-primary-container": "#fdfcff",
+            "on-background": "#001d36",
+            "tertiary-fixed-dim": "#c7bfff",
+            "tertiary-container": "#7269c3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "4rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .atmospheric-bg {
+      background: linear-gradient(145deg, #D7EDFA 0%, #E7F4FC 45%, #F4FAFD 100%);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.08);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 25px -8px rgba(16, 45, 73, 0.06);
+    }
+    @keyframes pulse-orb {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(114, 220, 255, 0.65);
+      }
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 12px rgba(114, 220, 255, 0);
+      }
+    }
+    .hotspot-orb {
+      animation: pulse-orb 2.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="atmospheric-bg text-on-surface font-body-md min-h-screen flex overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<!-- Top: Brand & Profile -->
+<div class="space-y-8">
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">cardiology</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CareBridge</span>
+</div>
+<!-- Clinician / Care Team Header -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/60 border border-surface-container-lowest/80">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Portrait of Dr. Elena Vance, a warm and confident female cardiologist in her late thirties wearing a tailored white clinical coat over a soft slate-blue blouse, photographed in a sunlit, airy modern medical sanctuary with soft sky-blue ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlTmlStC_CzoJeZZNBWNrvXTkymBWVHTf5LcyBCZJ_2kB2F0pvqqsY7iEtV81uh9b3Q11kkgK1h-p-jFN7R9uHkKp6rLTur7ny4PEOGPk3RvjPD9o9Txq7NE5tuwfwAUKjyscDaW3V2xShT3w9L8tYHPEncaU_tUpoZF6vwJe0C-n_vkWltsexoQIRTdn5VXwgtxcBxv89l7lD_0FNHcdyTbXUpXojlhRXYQgRidQI"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/75 text-primary dark:text-inverse-primary font-semibold transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom: CTA & Sign Out -->
+<div class="space-y-4">
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md hover:bg-primary-container transition-all duration-200 active:scale-98 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Consultation</span>
+</button>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen px-8 py-8 flex flex-col justify-between relative">
+<!-- Top Context Header -->
+<header class="flex items-center justify-between max-w-7xl w-full mx-auto z-20">
+<div class="flex items-center gap-3">
+<span class="px-3.5 py-1.5 rounded-full glass-pill font-label-sm text-label-sm text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+          Live Telemetry Active
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last synced 2 mins ago</span>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notifications" class="w-10 h-10 rounded-full glass-pill flex items-center justify-center text-on-surface hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full glass-pill">
+<div class="w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm font-semibold">
+            AM
+          </div>
+<span class="font-label-md text-label-md text-on-surface">Alex Morgan</span>
+</div>
+</div>
+</header>
+<!-- Centerpiece Hero & Floating Medical Panels -->
+<section class="relative max-w-7xl w-full mx-auto my-auto py-8 grid grid-cols-12 gap-6 items-center">
+<!-- Oversized Editorial Typography Behind Centerpiece -->
+<div class="col-span-12 text-center pointer-events-none select-none z-0 -mb-20">
+<h1 class="font-display-xl text-display-xl text-surface-container-lowest/90 tracking-tight drop-shadow-sm">
+          Your Health. Connected.
+        </h1>
+</div>
+<!-- Left Column: Vitals Overview Panel (4 cols) -->
+<div class="col-span-12 lg:col-span-4 z-20 space-y-5">
+<div class="glass-panel rounded-3xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Cardiopulmonary</p>
+<h2 class="font-title-lg text-title-lg text-on-surface">Vitals Overview</h2>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed font-label-sm text-label-sm">
+              Optimal
+            </span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Resting Heart Rate -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest/60 border border-surface-container-lowest/80 hover:bg-surface-container-lowest/85 transition-colors duration-200">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Resting HR</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">68 <span class="font-body-sm text-body-sm text-on-surface-variant">bpm</span></p>
+</div>
+<!-- SpO2 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest/60 border border-surface-container-lowest/80 hover:bg-surface-container-lowest/85 transition-colors duration-200">
+<div class="flex items-center gap-2 text-secondary mb-2">
+<span class="material-symbols-outlined text-[18px]">air</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SpO2</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">98<span class="font-body-sm text-body-sm text-on-surface-variant">%</span></p>
+</div>
+<!-- Blood Pressure -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest/60 border border-surface-container-lowest/80 hover:bg-surface-container-lowest/85 transition-colors duration-200">
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Blood Pressure</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">118/76</p>
+</div>
+<!-- Recovery Score -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest/60 border border-surface-container-lowest/80 hover:bg-surface-container-lowest/85 transition-colors duration-200">
+<div class="flex items-center gap-2 text-tertiary mb-2">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recovery Score</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">94<span class="font-body-sm text-body-sm text-on-surface-variant">%</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Column: 3D Anatomical Heart Visualization (4 cols) -->
+<div class="col-span-12 lg:col-span-4 relative flex items-center justify-center z-10 min-h-[420px]">
+<div class="relative w-full max-w-[380px] aspect-square flex items-center justify-center">
+<img class="w-full h-full object-contain drop-shadow-2xl rounded-3xl" data-alt="A large, translucent 3D anatomical human heart visualization crafted from frosted sky-blue glass and luminous crystalline vascular pathways, floating weightlessly in a sunlit atmospheric space. Soft cyan and pearl-white highlights illuminate the chambers and arteries, blending editorial minimalism with futuristic medical artistry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9v79B0w4cwX9ndXfMEXhLJBvP_3pn1Knk3Dp4G56idg5v6PIC3ZhirB2mZpR5P3abQea70AqtjCLnZ9qwCANyYWM1dc0O5q8lWT0i1Cuh63m5qj_1QS_TRiRpjxHo0I5XCULcp9K2s15gF70Cewlze-BJxnR1DHEgoWGiXE1PKVHSYToHO0i-mqJrbjuhymtVBzXeVHW_LCHsh46pF_Dld130aJMCTh6Q0rSJQJ4k"/>
+<!-- Interactive Hotspot 1: Left Ventricle -->
+<button aria-label="Inspect Left Ventricle" class="hotspot-orb absolute top-[38%] left-[56%] w-6 h-6 rounded-full bg-surface-container-lowest/90 border-2 border-secondary-container flex items-center justify-center cursor-pointer transition-transform hover:scale-125" onclick="showHotspotInfo('Left Ventricle', 'Ejection Fraction: 62% • Normal sinus rhythm')" type="button">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- Interactive Hotspot 2: Aortic Arch -->
+<button aria-label="Inspect Aortic Arch" class="hotspot-orb absolute top-[22%] left-[44%] w-6 h-6 rounded-full bg-surface-container-lowest/90 border-2 border-secondary-container flex items-center justify-center cursor-pointer transition-transform hover:scale-125" onclick="showHotspotInfo('Aortic Arch', 'Flow Velocity: 1.2 m/s • Clear arterial wall')" type="button">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- Hotspot Readout Pill -->
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 glass-pill px-4 py-2 rounded-full flex items-center gap-2 whitespace-nowrap transition-opacity duration-300" id="hotspot-readout">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold" id="hotspot-title">Left Ventricle</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="hotspot-detail">Ejection Fraction: 62%</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Upcoming Appointment Card (4 cols) -->
+<div class="col-span-12 lg:col-span-4 z-20 space-y-5">
+<div class="glass-panel rounded-3xl p-6 space-y-5">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed font-label-sm text-label-sm">
+              Upcoming Appointment
+            </span>
+<span class="material-symbols-outlined text-primary text-[20px]">videocam</span>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-14 h-14 rounded-2xl object-cover shrink-0 shadow-sm" data-alt="Portrait of Dr. Elena Vance, a warm and confident female cardiologist in her late thirties wearing a tailored white clinical coat over a soft slate-blue blouse, photographed in a sunlit, airy modern medical sanctuary with soft sky-blue ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAORE3BIceydPo00szojc8HraPWKvrxm3C7AYsVrUjkSWL48-028WrJjw-igutumkzWuspZTglXQOD-E4P6q02A4rTNJsOn5gJjUseotmztAg7yLIJQ4odCUtlyqJIxl7twx29gWmJyH0Bn4kb_4p2K0mWpCCgLVa5GMTv2Ec6d7kYnzBZFNWz4ASozqA3iJ55lq4t3PpBiHlcoYU0RtpB7uMsuo83mV9dnEI5yQtIp"/>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Dr. Elena Vance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cardiology</p>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-lowest/60 border border-surface-container-lowest/80 flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<span class="font-label-md text-label-md">Thu 10:30 AM</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30 min</span>
+</div>
+<button class="w-full py-3 px-5 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all duration-200 active:scale-98 flex items-center justify-center gap-2 shadow-sm">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom: Quick Actions Bar -->
+<footer class="max-w-5xl w-full mx-auto z-20 pt-4">
+<div class="glass-panel rounded-full px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full hover:bg-surface-container-lowest/80 text-on-surface hover:text-primary transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-primary">local_hospital</span>
+<span class="font-label-md text-label-md">Hospital Search</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full hover:bg-surface-container-lowest/80 text-on-surface hover:text-primary transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-primary">event_available</span>
+<span class="font-label-md text-label-md">Book Appointment</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full hover:bg-surface-container-lowest/80 text-on-surface hover:text-primary transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-primary">badge</span>
+<span class="font-label-md text-label-md">Health Passport</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full hover:bg-surface-container-lowest/80 text-on-surface hover:text-primary transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-primary">qr_code_2</span>
+<span class="font-label-md text-label-md">Emergency QR</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-full hover:bg-surface-container-lowest/80 text-on-surface hover:text-primary transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[18px] text-primary">medication</span>
+<span class="font-label-md text-label-md">Medicine Finder</span>
+</button>
+<!-- Restrained Red SOS Button -->
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-error-container/80 text-on-error-container hover:bg-error hover:text-on-error transition-all duration-200 active:scale-95 font-semibold">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+<span class="font-label-md text-label-md">SOS</span>
+</button>
+</div>
+</footer>
+</main>
+<script>
+    function showHotspotInfo(title, detail) {
+      document.getElementById('hotspot-title').textContent = title;
+      document.getElementById('hotspot-detail').textContent = detail;
+    }
+  </script>
+</body></html>

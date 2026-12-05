@@ -1,0 +1,482 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CareBridge — Healthcare, connected around you.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#f8f9ff",
+            "secondary-fixed-dim": "#69d4f6",
+            "on-background": "#001d36",
+            "secondary": "#00677f",
+            "inverse-primary": "#9dcaff",
+            "tertiary-fixed": "#e4dfff",
+            "outline": "#717881",
+            "surface-dim": "#c2dcff",
+            "on-surface": "#001d36",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#72dcff",
+            "primary-container": "#2d78ba",
+            "surface-tint": "#0062a1",
+            "tertiary-fixed-dim": "#c7bfff",
+            "on-secondary-container": "#006076",
+            "on-surface-variant": "#414750",
+            "surface-variant": "#d1e4ff",
+            "surface-container-high": "#dbe9ff",
+            "on-tertiary-fixed": "#170065",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#9dcaff",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#7269c3",
+            "inverse-on-surface": "#eaf1ff",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#005f9e",
+            "on-tertiary-container": "#fffbff",
+            "on-primary-fixed": "#001d35",
+            "on-secondary-fixed": "#001f28",
+            "inverse-surface": "#16324e",
+            "on-primary": "#ffffff",
+            "on-error": "#ffffff",
+            "outline-variant": "#c1c7d2",
+            "surface-bright": "#f8f9ff",
+            "tertiary": "#5a50a8",
+            "primary-fixed": "#d0e4ff",
+            "surface": "#f8f9ff",
+            "surface-container-highest": "#d1e4ff",
+            "on-primary-fixed-variant": "#00497b",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#443991",
+            "on-primary-container": "#fdfcff",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#b5ebff",
+            "surface-container-low": "#eef4ff",
+            "surface-container": "#e5eeff",
+            "on-secondary-fixed-variant": "#004e60"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "2rem",
+            "space-xl": "4rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.2); opacity: 0.5; }
+    }
+    .animate-orb {
+      animation: pulseOrb 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- FLOATING TOP NAVIGATION -->
+<header class="fixed top-0 left-0 right-0 z-50">
+<nav class="floating rounded-full mx-4 md:mx-8 mt-4 bg-surface-container-lowest/70 dark:bg-inverse-surface/70 backdrop-blur-xl shadow-lg dark:shadow-none border border-surface-container-lowest/60">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 group active:scale-95 transition-all duration-200" href="#hero">
+<span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">cardiology</span>
+</span>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">CareBridge</span>
+</a>
+<!-- Center Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-primary dark:text-inverse-primary font-semibold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95" href="#platform">Platform</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95" href="#approach">Our Approach</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-95" href="#features">Features</a>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex font-label-md text-label-md text-on-surface-variant hover:text-primary px-4 py-2 rounded-full transition-colors duration-200 active:scale-95" href="#experience">Sign In</a>
+<a class="font-label-md text-label-md bg-primary text-on-primary px-5 py-2.5 rounded-full shadow-md hover:bg-primary-container transition-all duration-200 active:scale-95" href="#closing">Get Started</a>
+</div>
+</div>
+</nav>
+</header>
+<main>
+<!-- SECTION 1 — HERO -->
+<section class="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-12 px-8 bg-gradient-to-b from-surface-dim via-surface-container-high to-surface-container-low overflow-hidden" id="hero">
+<!-- Subtle Atmospheric Glows -->
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full bg-surface-container-lowest/40 blur-3xl pointer-events-none"></div>
+<!-- Top Micro Metadata Row (Inspired by Heart Blooms) -->
+<div class="relative z-10 max-w-7xl w-full mx-auto flex justify-between items-center pt-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant/80">CareBridge Ecosystem</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/80 hidden sm:inline">Healthcare, connected around you.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/80">Clinical Continuity ©2025</span>
+</div>
+<!-- Centerpiece: Massive White Editorial Typography + 3D Heart -->
+<div class="relative z-10 max-w-7xl w-full mx-auto my-auto flex flex-col items-center justify-center py-8">
+<!-- Background Editorial Layer -->
+<div class="relative w-full flex items-center justify-center"><h1 class="font-display-xl text-5xl sm:text-7xl md:text-[128px] lg:text-[152px] font-bold leading-tight md:leading-[120px] lg:leading-[144px] text-on-primary text-center tracking-tight select-none z-0 drop-shadow-md py-8 md:py-12">
+  <span class="block mb-4 md:mb-8">Healthcare.</span>
+  <span class="block text-on-primary/95">Reconnected.</span>
+</h1>
+<div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+  <div class="relative w-[360px] sm:w-[460px] md:w-[540px] h-[45vh] md:h-[52vh] aspect-square animate-float-slow">
+    <img class="w-full h-full object-contain [mask-image:radial-gradient(circle,black_45%,transparent_72%)]" data-alt="An anatomically realistic, translucent 3D human heart rendered in luminous glass-like materials with deep sapphire blue, cyan, and soft crimson-violet vascular details, floating weightlessly against a bright, airy sky-blue atmospheric gradient. High-key studio lighting, crisp specular highlights, editorial medical art direction, serene and futuristic mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDshyNCFhifk_6RLddJNIKYnzYs-DxzELnEIIiLHOO4umzGwT3X0WDMZjVIlY4dVWHWWpvXBKi-mt9DxffykFom98R5UoT7on1k4pl8q7uaZTUCYL3sGsMR_aMErYnuCBchtM9IZVXE-55TzErhJJ0DnEpGZMALRM8cSSvM62xYBo5lbKQblItdZ2XTGXyE4Qp_ZuEPvYJ3kD3p8WkOgUTHGiAw6FqEfjWibdegTWpr">
+    <div class="absolute top-[28%] left-[32%] w-4 h-4 rounded-full bg-secondary-fixed-dim/80 border border-on-primary shadow-md animate-orb"></div>
+    <div class="absolute bottom-[34%] right-[28%] w-3.5 h-3.5 rounded-full bg-on-primary/90 border border-secondary-fixed-dim shadow-md animate-orb" style="animation-delay: 1.2s;"></div>
+  </div>
+</div></div>
+<!-- Supporting Editorial Copy & Labels -->
+<div class="relative z-20 mt-44 md:mt-52 max-w-2xl mx-auto text-center">
+<p class="font-body-lg text-body-lg text-on-surface/85 mb-6">
+            One connected journey for discovering care, understanding health, and staying supported through recovery.
+          </p>
+<div class="flex flex-wrap items-center justify-center gap-3">
+<a class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-full shadow-lg hover:bg-primary-container transition-all duration-200 active:scale-95" href="#platform">
+              Explore Platform
+              <span class="material-symbols-outlined text-base">arrow_downward</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-surface-container-lowest/60 backdrop-blur-xl text-on-surface border border-surface-container-lowest/70 font-label-md text-label-md px-6 py-3 rounded-full hover:bg-surface-container-lowest/85 transition-all duration-200 active:scale-95" href="#features">
+              View Ecosystem
+            </a>
+</div>
+</div>
+</div>
+<!-- Bottom Supporting Labels -->
+<div class="relative z-10 max-w-7xl w-full mx-auto flex justify-between items-end text-on-surface-variant/75 pt-4">
+<span class="font-label-sm text-label-sm">Real-Time Care Discovery</span>
+<span class="font-label-sm text-label-sm hidden sm:inline">Unified Health Passport</span>
+<span class="font-label-sm text-label-sm">Post-Discharge Continuity</span>
+</div>
+</section>
+<!-- SECTION 2 — THE PROBLEM -->
+<section class="relative w-full bg-surface-container-low py-24 md:py-32 px-8" id="platform">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+<div class="lg:col-span-7">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/70 border border-surface-container-lowest text-primary font-label-sm text-label-sm mb-4">
+<span class="material-symbols-outlined text-sm">explore_off</span>
+              The Fragmentation Gap
+            </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+              Healthcare should not feel like a maze.
+            </h2>
+</div>
+<div class="lg:col-span-5">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Patients and families navigate disconnected portals, uncertain bed availability, and lost discharge instructions. CareBridge replaces fragmented handoffs with a single, calm continuum.
+            </p>
+</div>
+</div>
+<!-- Full-width Pinned Canvas Area for Hospital Journey Sequence -->
+<div class="relative w-full h-[520px] md:h-[640px] rounded-xl overflow-hidden shadow-xl bg-inverse-surface">
+<img class="w-full h-full object-cover opacity-90" data-alt="A cinematic, sunlit modern hospital atrium and corridor with soft architectural glass, warm natural daylight streaming through tall windows, and calm sky-blue reflections. Minimalist editorial photography style, serene atmosphere, subtle depth of field, showing a peaceful clinical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_b4tcLlRKyZ_HoaV89xF-CogPtSblxnpXc3eKN2bu17NF1lVqdAcFK3eqgH3lCdQ2iS6E7bCjSRBWr0rfLXmWHKlHWiOrmX20Po7aiT5V7DVBGr9TI31P1WReIj7RnZckqS75dPaIe3FAHln_wBVaEqcrdu2VOiv0ZA81rZTzbnIEnZUNBY2Y8JTjhp7D_CcvSk5M76JhcYanLdHB-5gGng3btYZ0TztHE0rwlkhk">
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/20 to-transparent"></div>
+<!-- Floating Glassmorphic Problem Overlay -->
+<div class="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10 md:right-auto md:max-w-md bg-surface-container-lowest/70 backdrop-blur-xl border border-surface-container-lowest/60 rounded-xl p-6 shadow-lg">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-primary">Journey Sequence 01</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Disconnected</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-2">From uncertainty to clarity</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Every transition—from emergency triage to pharmacy pickup and home recovery—is unified into one living timeline.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3 — THE TRANSFORMATION -->
+<section class="relative w-full bg-background py-24 md:py-32 px-8 overflow-hidden" id="approach">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed font-label-sm text-label-sm mb-4">
+            Connected Ecosystem
+          </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+            One journey. Connected care.
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            CareBridge synchronizes patients, clinicians, pharmacies, caregivers, and community health workers around a shared, real-time understanding of health.
+          </p>
+</div>
+<!-- Visual Ecosystem Diagram -->
+<div class="relative rounded-xl bg-gradient-to-br from-surface-container-low via-surface-container to-surface-variant/50 p-8 md:p-16 border border-surface-container-lowest shadow-lg">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-center relative z-10">
+<!-- Node 1: Patients -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest rounded-xl p-6 text-center shadow-md hover:-translate-y-1 transition-transform duration-200">
+<div class="w-12 h-12 mx-auto rounded-full bg-primary-fixed text-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">person</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Patients</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guided discovery &amp; clarity</p>
+</div>
+<!-- Node 2: Hospitals -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest rounded-xl p-6 text-center shadow-md hover:-translate-y-1 transition-transform duration-200">
+<div class="w-12 h-12 mx-auto rounded-full bg-secondary-fixed text-secondary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">local_hospital</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Hospitals</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live bed &amp; ICU routing</p>
+</div>
+<!-- Center Hub: CareBridge -->
+<div class="bg-primary text-on-primary rounded-xl p-6 text-center shadow-xl scale-105 border border-primary-fixed/40">
+<div class="w-14 h-14 mx-auto rounded-full bg-on-primary/15 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<h3 class="font-title-lg text-title-lg mb-1">CareBridge</h3>
+<p class="font-body-sm text-body-sm text-on-primary/85">Unified Health Core</p>
+</div>
+<!-- Node 3: Pharmacies -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest rounded-xl p-6 text-center shadow-md hover:-translate-y-1 transition-transform duration-200">
+<div class="w-12 h-12 mx-auto rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Pharmacies</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Seamless prescription sync</p>
+</div>
+<!-- Node 4: Caregivers & Community -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest rounded-xl p-6 text-center shadow-md hover:-translate-y-1 transition-transform duration-200">
+<div class="w-12 h-12 mx-auto rounded-full bg-primary-fixed text-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">diversity_1</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Caregivers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Community &amp; home support</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4 — FEATURE ECOSYSTEM (Asymmetric Editorial Layouts) -->
+<section class="w-full bg-surface-container-low py-24 md:py-32 px-8" id="features">
+<div class="max-w-7xl mx-auto space-y-24">
+<!-- Feature 1: Hospital Finder & Bed/ICU Availability (7/5 Asymmetric) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 relative rounded-xl overflow-hidden shadow-lg bg-surface-container-lowest">
+<img class="w-full h-[420px] object-cover" data-alt="A clean, architectural 3D glassmorphic visualization of a city healthcare network with glowing sky-blue hospital pins and soft translucent route lines floating over a serene light-blue map canvas. Minimalist editorial style, high-key lighting, crisp white and sapphire accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0KE1-XROVn1HSsr5IrI0Is0N1sTF_5L0sQ0NMtA_Kry_YNiVNU7dY-lyoI2P2RddYuvkXcaeN71JmgoQTldY1fw8e5QPjIW8L0CV2y4cGOpb-xv64GObuQcQKKDYPm8mus_SM7oBKmgcnwH8Vs6XJi4-ypbuaVoLZOk8e9RhYNOwidD9jBlKtyH9iBKAnLA4b9bH-5tbHnPNGV82uB7pQcOiRgV0wr9QcHE46oCeh">
+<div class="absolute top-6 left-6 bg-surface-container-lowest/80 backdrop-blur-xl border border-surface-container-lowest/70 rounded-xl px-4 py-3 shadow-md flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-label-md text-label-md text-on-surface">14 ICU Beds Available Nearby</span>
+</div>
+</div>
+<div class="lg:col-span-5 space-y-5">
+<span class="font-label-sm text-label-sm text-primary">01 / Hospital Finder &amp; Bed Availability</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">
+              Real-time hospital &amp; ICU visibility when every minute counts.
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Locate verified specialists, emergency rooms, and live ICU bed capacity across your region—eliminating guesswork during critical moments.
+            </p>
+</div>
+</div>
+<!-- Feature 2: Health Passport & Care Continuity (5/7 Asymmetric Reversed) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5 order-2 lg:order-1 space-y-5">
+<span class="font-label-sm text-label-sm text-tertiary">02 / Health Passport &amp; Care Continuity</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">
+              Your complete clinical story, carried effortlessly.
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Imaging, lab results, allergies, and discharge plans travel securely with you—instantly readable by any attending clinician or caregiver.
+            </p>
+</div>
+<div class="lg:col-span-7 order-1 lg:order-2 relative rounded-xl overflow-hidden shadow-lg bg-surface-container-lowest">
+<img class="w-full h-[420px] object-cover" data-alt="A futuristic frosted-glass digital health passport card floating in a bright, sunlit clinical studio space, surrounded by soft sky-blue gradients and subtle biometric waveforms. Editorial minimalism, crisp typography, sapphire blue and soft lavender accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlrFnQMH9EhlMMolPMamHrsZNrSERXAzWIUUz5dNjxmpI5ZOaqFnNkL-oYzNgPetJEbAiHVarbCvl72wTMaDwR6cX6KJvUm1TO6qdWxdM7Ag735cdQAXsJ0KlsWTpRX5lhcQhwxYcWH-Qh5iIEBgI6PmzjAr0iELd0IqrYXbSCdKXhaAmGyXj7OtaH1pdg49wEPr3qadhxljZNmGjj8aQfLVJ7oAlLvN-oVNiQ-5T-">
+</div>
+</div>
+<!-- Feature 3: AI Health Assistant (Wide Editorial Split) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 relative rounded-xl overflow-hidden shadow-lg bg-surface-container-lowest">
+<img class="w-full h-[400px] object-cover" data-alt="An abstract, luminous 3D glassmorphic sphere representing an empathetic AI health assistant, softly glowing with cyan and lavender light inside a bright sky-blue atmospheric space. Minimalist, calm, and human-centric medical technology aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfbBwNgDA3yjCI_ZcwkFkhwFGNYvkECLkyIhvcpEzcECrM3dB-2Im5T1sKQskIRY-ZdrExhJafVwvedJD67Y87SIbtO_e_WN2FDPAZk3C36LvIR6C_9ab_X5tiFDnmqq8AuGPxJP6XoABOfJ32cnE3kRw40f_5wMxuTy5Xhoj7MlEFa_uV7x7jujdPFshLjLtxkajjDO8fxL5_P_xsqOnwq5kbGuaIG6LZFCFOVI1E">
+</div>
+<div class="lg:col-span-5 space-y-5">
+<span class="font-label-sm text-label-sm text-secondary">03 / AI Health Assistant</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">
+              Calm, clinical-grade guidance between visits.
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Translate complex discharge notes into plain language, track recovery milestones, and receive proactive medication reminders tailored to your care plan.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5 — PRODUCT EXPERIENCE -->
+<section class="w-full bg-background py-24 md:py-32 px-8" id="experience">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="font-label-sm text-label-sm text-primary">Product Experience</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 mb-4">
+            Designed for clarity under pressure.
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            A unified interface for patients at home and clinicians on the floor.
+          </p>
+</div>
+<!-- Glassmorphic Device Composition -->
+<div class="relative rounded-xl bg-gradient-to-b from-surface-container to-surface-container-low p-6 md:p-12 border border-surface-container-lowest shadow-xl">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-xl border border-surface-container-lowest p-6 md:p-8 shadow-lg">
+<div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">cardiology</span>
+</span>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Recovery &amp; Vitals Overview</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Synced with St. Jude Cardiology &amp; Home Monitor</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+                Care Plan Active
+              </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+<div class="rounded-xl bg-surface-container-low p-5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Resting Heart Rate</span>
+<p class="font-headline-md text-headline-md text-on-surface mt-2">68 <span class="font-body-sm text-body-sm text-on-surface-variant">bpm</span></p>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary mt-2">
+<span class="material-symbols-outlined text-sm">trending_flat</span>
+                  Within target range
+                </span>
+</div>
+<div class="rounded-xl bg-surface-container-low p-5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Next Follow-Up</span>
+<p class="font-headline-md text-headline-md text-on-surface mt-2">Thu, 10:30 AM</p>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary mt-2">
+<span class="material-symbols-outlined text-sm">videocam</span>
+                  Dr. Elena Vance
+                </span>
+</div>
+<div class="rounded-xl bg-surface-container-low p-5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Medication Adherence</span>
+<p class="font-headline-md text-headline-md text-on-surface mt-2">98%</p>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary mt-2">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                  Pharmacy synced
+                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6 — IMPACT -->
+<section class="w-full bg-surface-container-low py-24 md:py-32 px-8">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5 space-y-4">
+<span class="font-label-sm text-label-sm text-primary">Measurable Impact</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+            Faster access. Fewer readmissions.
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            When every care team shares the same real-time picture, patients reach the right bed faster and recover with confidence at home.
+          </p>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest rounded-xl p-6 shadow-md">
+<p class="font-headline-lg text-headline-lg text-primary">42%</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Faster emergency bed &amp; specialist routing</p>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest rounded-xl p-6 shadow-md">
+<p class="font-headline-lg text-headline-lg text-secondary">31%</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Reduction in preventable 30-day readmissions</p>
+</div>
+<div class="bg-surface-container-lowest/75 backdrop-blur-xl border border-surface-container-lowest rounded-xl p-6 shadow-md">
+<p class="font-headline-lg text-headline-lg text-tertiary">4.9/5</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Patient &amp; caregiver clarity score</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7 — CLOSING -->
+<section class="relative w-full py-28 md:py-36 px-8 bg-gradient-to-b from-surface-container-low via-surface-container-high to-surface-dim overflow-hidden" id="closing">
+<div class="max-w-4xl mx-auto text-center relative z-10">
+<h2 class="font-display-xl text-display-xl text-on-surface mb-6">
+          Care doesn't end at the hospital.
+        </h2>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant mb-10">
+          CareBridge connects the journey beyond it.
+        </p>
+<div class="flex flex-wrap items-center justify-center gap-4">
+<a class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-full shadow-xl hover:bg-primary-container transition-all duration-200 active:scale-95" href="#hero">
+            Get Started with CareBridge
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="bg-surface dark:bg-inverse-surface">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-4">
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface">CareBridge</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant text-center">
+        © 2025 CareBridge Health Technologies. All rights reserved.
+      </p>
+<div class="flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-98" href="#platform">Platform</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-98" href="#closing">Privacy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-98" href="#closing">Terms</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-98" href="#closing">Contact</a>
+</div>
+</div>
+</footer>
+
+
+</body></html>

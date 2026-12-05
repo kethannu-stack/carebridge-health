@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Hospital Finder</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "tertiary": "#5a50a8",
+            "surface-container-high": "#dbe9ff",
+            "secondary-fixed": "#b5ebff",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#d1e4ff",
+            "secondary": "#00677f",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "background": "#f8f9ff",
+            "surface-dim": "#c2dcff",
+            "surface-tint": "#0062a1",
+            "on-primary-fixed-variant": "#00497b",
+            "inverse-on-surface": "#eaf1ff",
+            "tertiary-fixed": "#e4dfff",
+            "on-surface": "#001d36",
+            "surface-bright": "#f8f9ff",
+            "on-tertiary-fixed": "#170065",
+            "primary": "#005f9e",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-primary": "#ffffff",
+            "outline": "#717881",
+            "secondary-fixed-dim": "#69d4f6",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d1e4ff",
+            "outline-variant": "#c1c7d2",
+            "inverse-primary": "#9dcaff",
+            "on-tertiary-fixed-variant": "#443991",
+            "inverse-surface": "#16324e",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#001f28",
+            "surface": "#f8f9ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#9dcaff",
+            "on-primary-container": "#fdfcff",
+            "on-background": "#001d36",
+            "tertiary-fixed-dim": "#c7bfff",
+            "tertiary-container": "#7269c3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "4rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "display-xl-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "display-xl": [
+              "Plus Jakarta Sans"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg-mobile": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "48px",
+              {
+                "lineHeight": "54px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "title-lg": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-xl-mobile": [
+              "40px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-xl": [
+              "72px",
+              {
+                "lineHeight": "76px",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "30px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.4); opacity: 0; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .pin-pulse {
+      animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- CareBridge SideNavBar -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="flex flex-col gap-8">
+<!-- Brand & Clinician Header -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;">ecg_heart</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">CareBridge</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/60 border border-surface-container-lowest/80">
+<img alt="Clinician profile portrait" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Portrait of a calm, confident female cardiologist in her late thirties wearing a crisp white medical coat over a soft sky-blue blouse, illuminated by natural daylight in a modern minimalist clinical sanctuary. Soft editorial lighting, clean sky-blue and white palette, high-key atmospheric healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCfCau_61XQk8WR8mTIYKJaQ7lgxIETFIj6ZuntRkAQu4AHRHmmYRVjxDJcOi2oigjYRMBOpMU9ezXwnYzqZYyj6gStBZX4puSS5EOI8swCH1qiRt5ICtNT5Cmo9jELXqfAWljBBjrjzry-vlYuz2mGap23smnmwjiFOXKtmqdz0XYsXqxVTaRJA4Dt1aUVWuSkKu88Q2RbDK9cm7K67zu3ZASzdUyuF2VJg1AhORG"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Portal Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary Active: scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary Active: scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span>Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md bg-surface-container-lowest/80 text-primary dark:text-inverse-primary font-semibold shadow-sm hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary Active: scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span>Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary Active: scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span>Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary Active: scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA & Sign Out -->
+<div class="flex flex-col gap-4">
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-md hover:bg-primary-container transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-body-md">add</span>
+<span>New Consultation</span>
+</button>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary Active: scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Hospital Finder Canvas -->
+<main class="ml-64 min-h-screen relative overflow-hidden bg-gradient-to-br from-surface-container-low via-surface to-surface-container-high">
+<!-- Full-Width Interactive Map Composition -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-55 mix-blend-multiply" data-alt="A clean, minimalist architectural vector-style city map of San Francisco bathed in soft sky-blue and pale ice-blue atmospheric tones. Gentle waterways, subtle street grids, and expansive negative space in a bright light-mode healthcare aesthetic with no harsh dark lines, designed for floating glassmorphic UI overlays." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyscKOvGAVg3efbdXcazFkZz5LuZr4Em2bHtGvQsRni9k-cs-RuspyQgk1KNS_sj8lkM4fylagTuxCJddHghaLtetV9WS17LWLtojSsI_FIrWJKfjc8SOJi1URMu-Ej3pA7EE8izU0aHjjdEkilxdd4sl6QdUkO4SDTDzy-fQ7FMQRqAB2GTMDXFjhp3a0CKFMO40f_1hwc_dgWg_7QCGR4jW7BGtKSaWgk74wefyd"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-low/75 via-surface/35 to-surface-container-high/70"></div>
+<!-- Concentric Distance Rings -->
+<div class="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center">
+<div class="w-[340px] h-[340px] rounded-full border border-primary/20 bg-primary-fixed/10"></div>
+<div class="absolute w-[620px] h-[620px] rounded-full border border-primary/15"></div>
+<div class="absolute w-[920px] h-[920px] rounded-full border border-primary/10"></div>
+<!-- Center User Location Beacon -->
+<div class="absolute w-5 h-5 rounded-full bg-primary border-2 border-surface-container-lowest shadow-md"></div>
+<div class="absolute w-12 h-12 rounded-full bg-secondary-container/40 pin-pulse"></div>
+</div>
+<!-- Glowing Blue Hospital Location Pins -->
+<!-- Pin 1: St. Jude Heart Institute -->
+<button class="hospital-pin group absolute left-[44%] top-[44%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center focus:outline-none" data-hospital="st-jude" type="button">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-12 h-12 rounded-full bg-secondary-container/50 pin-pulse"></span>
+<span class="relative w-10 h-10 rounded-full bg-primary text-on-primary shadow-lg border-2 border-surface-container-lowest flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</span>
+</div>
+<span class="mt-2 px-3 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-on-surface font-label-sm text-label-sm shadow-sm border border-surface-container-lowest">
+          St. Jude · 1.2 km
+        </span>
+</button>
+<!-- Pin 2: Mercy General Hospital -->
+<button class="hospital-pin group absolute left-[62%] top-[52%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center focus:outline-none" data-hospital="mercy" type="button">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-11 h-11 rounded-full bg-secondary-container/40 pin-pulse"></span>
+<span class="relative w-9 h-9 rounded-full bg-primary-container text-on-primary shadow-lg border-2 border-surface-container-lowest flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</span>
+</div>
+<span class="mt-2 px-3 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-on-surface font-label-sm text-label-sm shadow-sm border border-surface-container-lowest">
+          Mercy General · 2.8 km
+        </span>
+</button>
+<!-- Pin 3: CareBridge City Medical -->
+<button class="hospital-pin group absolute left-[53%] top-[71%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center focus:outline-none" data-hospital="carebridge-city" type="button">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-11 h-11 rounded-full bg-secondary-container/40 pin-pulse"></span>
+<span class="relative w-9 h-9 rounded-full bg-primary-container text-on-primary shadow-lg border-2 border-surface-container-lowest flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</span>
+</div>
+<span class="mt-2 px-3 py-1 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-on-surface font-label-sm text-label-sm shadow-sm border border-surface-container-lowest">
+          CareBridge City · 4.1 km
+        </span>
+</button>
+</div>
+<!-- Foreground UI Layer -->
+<div class="relative z-20 min-h-screen flex flex-col justify-between p-8 max-w-7xl mx-auto pointer-events-none">
+<!-- Top Editorial Header & Floating Glassmorphic Search Bar -->
+<header class="flex flex-col gap-6 pointer-events-auto">
+<div class="flex items-end justify-between">
+<div>
+<p class="font-label-md text-label-md text-primary mb-2 tracking-wide">LIVE CLINICAL NETWORK · SAN FRANCISCO</p>
+<h1 class="font-display-xl text-display-xl text-on-surface">Find Care. Instantly.</h1>
+</div>
+<div class="hidden xl:flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest/65 backdrop-blur-xl border border-surface-container-lowest/80 shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface">42 ICU Beds Available Nearby</span>
+</div>
+</div>
+<!-- Floating Glassmorphic Search Bar -->
+<div class="w-full bg-surface-container-lowest/70 backdrop-blur-xl rounded-full p-2.5 shadow-lg border border-surface-container-lowest/80 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 flex-1 min-w-[260px] pl-4">
+<span class="material-symbols-outlined text-primary">search</span>
+<input class="w-full bg-transparent border-0 focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70" placeholder="Search hospitals, cardiology centers, or trauma units..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center gap-2 pr-1">
+<button class="filter-chip px-4 py-2 rounded-full bg-surface-container-low/80 hover:bg-primary-fixed/60 text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors duration-200 border border-surface-container-lowest" type="button">
+<span class="material-symbols-outlined text-body-sm text-primary">cardiology</span>
+<span>Specialty: Cardiology</span>
+</button>
+<button class="filter-chip px-4 py-2 rounded-full bg-surface-container-low/80 hover:bg-primary-fixed/60 text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors duration-200 border border-surface-container-lowest" type="button">
+<span class="material-symbols-outlined text-body-sm text-primary">near_me</span>
+<span>Distance: &lt; 5 km</span>
+</button>
+<button class="filter-chip active px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">bed</span>
+<span>ICU Available</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Floating Glassmorphic Hospital Information Panels (Left & Right) -->
+<section class="grid grid-cols-12 gap-6 items-end mt-12 pointer-events-none">
+<!-- Left Column: Primary Featured Hospital Panel -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-4 pointer-events-auto">
+<article class="hospital-card p-6 rounded-xl bg-surface-container-lowest/72 backdrop-blur-xl border border-surface-container-lowest/80 shadow-lg ring-2 ring-primary/25 transition-all duration-300" data-card="st-jude">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed/70 text-on-primary-fixed font-label-sm text-label-sm">1.2 km</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed font-label-sm text-label-sm">14 ICU beds</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface">St. Jude Heart Institute</h2>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low/90 text-on-surface font-label-md text-label-md shrink-0">
+<span class="material-symbols-outlined text-body-sm text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9</span>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<button class="action-btn flex-1 py-2.5 px-4 rounded-full bg-surface-container-lowest/75 hover:bg-surface-container-lowest text-on-surface font-label-md text-label-md border border-outline-variant/40 transition-all duration-200" type="button">
+                View Beds
+              </button>
+<button class="action-btn flex-1 py-2.5 px-4 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" type="button">
+                Book Appointment
+              </button>
+</div>
+</article>
+</div>
+<!-- Right Column: Secondary Floating Hospital Panels -->
+<div class="col-span-12 lg:col-span-5 lg:col-start-8 flex flex-col gap-4 pointer-events-auto">
+<!-- Mercy General Hospital -->
+<article class="hospital-card p-6 rounded-xl bg-surface-container-lowest/68 backdrop-blur-xl border border-surface-container-lowest/80 shadow-lg transition-all duration-300" data-card="mercy">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed/70 text-on-primary-fixed font-label-sm text-label-sm">2.8 km</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed font-label-sm text-label-sm">6 ICU beds</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Mercy General Hospital</h2>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<button class="action-btn flex-1 py-2.5 px-4 rounded-full bg-surface-container-lowest/75 hover:bg-surface-container-lowest text-on-surface font-label-md text-label-md border border-outline-variant/40 transition-all duration-200" type="button">
+                View Beds
+              </button>
+<button class="action-btn flex-1 py-2.5 px-4 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" type="button">
+                Book Appointment
+              </button>
+</div>
+</article>
+<!-- CareBridge City Medical -->
+<article class="hospital-card p-6 rounded-xl bg-surface-container-lowest/68 backdrop-blur-xl border border-surface-container-lowest/80 shadow-lg transition-all duration-300" data-card="carebridge-city">
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed/70 text-on-primary-fixed font-label-sm text-label-sm">4.1 km</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed font-label-sm text-label-sm">22 ICU beds</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface">CareBridge City Medical</h2>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<button class="action-btn flex-1 py-2.5 px-4 rounded-full bg-surface-container-lowest/75 hover:bg-surface-container-lowest text-on-surface font-label-md text-label-md border border-outline-variant/40 transition-all duration-200" type="button">
+                View Beds
+              </button>
+<button class="action-btn flex-1 py-2.5 px-4 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all duration-200" type="button">
+                Book Appointment
+              </button>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- Lightweight Toast Feedback -->
+<div class="fixed bottom-6 right-8 z-50 px-5 py-3 rounded-full bg-inverse-surface/90 backdrop-blur-xl text-inverse-on-surface font-label-md text-label-md shadow-lg opacity-0 translate-y-3 pointer-events-none transition-all duration-300" id="toast">
+      Action confirmed.
+    </div>
+</main>
+<script>
+    const pins = document.querySelectorAll('.hospital-pin');
+    const cards = document.querySelectorAll('.hospital-card');
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    pins.forEach(pin => {
+      pin.addEventListener('click', () => {
+        const target = pin.dataset.hospital;
+        cards.forEach(card => {
+          if (card.dataset.card === target) {
+            card.classList.add('ring-2', 'ring-primary/35', 'scale-[1.02]');
+          } else {
+            card.classList.remove('ring-2', 'ring-primary/35', 'scale-[1.02]');
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('bg-primary');
+        chip.classList.toggle('text-on-primary');
+        chip.classList.toggle('bg-surface-container-low/80');
+        chip.classList.toggle('text-on-surface');
+      });
+    });
+
+    document.querySelectorAll('.action-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const hospitalName = e.target.closest('.hospital-card').querySelector('h2').textContent;
+        const action = e.target.textContent.trim();
+        showToast(`${action} — ${hospitalName}`);
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareBridge — Care Continuity Timeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#005f9e",
+            "primary-container": "#2d78ba",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#dbe9ff",
+            "inverse-surface": "#16324e",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#7269c3",
+            "secondary-fixed-dim": "#69d4f6",
+            "on-tertiary-fixed": "#170065",
+            "tertiary-fixed": "#e4dfff",
+            "on-primary-container": "#fdfcff",
+            "inverse-on-surface": "#eaf1ff",
+            "surface": "#f8f9ff",
+            "surface-container-highest": "#d1e4ff",
+            "surface-bright": "#f8f9ff",
+            "tertiary-fixed-dim": "#c7bfff",
+            "on-secondary-fixed-variant": "#004e60",
+            "surface-variant": "#d1e4ff",
+            "surface-container-low": "#eef4ff",
+            "primary-fixed": "#d0e4ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#c2dcff",
+            "secondary": "#00677f",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#443991",
+            "outline-variant": "#c1c7d2",
+            "on-secondary-container": "#006076",
+            "on-tertiary-container": "#fffbff",
+            "outline": "#717881",
+            "primary-fixed-dim": "#9dcaff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#00497b",
+            "secondary-fixed": "#b5ebff",
+            "on-surface": "#001d36",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#5a50a8",
+            "surface-tint": "#0062a1",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#001d35",
+            "on-surface-variant": "#414750",
+            "surface-container": "#e5eeff",
+            "on-secondary-fixed": "#001f28",
+            "inverse-primary": "#9dcaff",
+            "on-background": "#001d36",
+            "secondary-container": "#72dcff",
+            "on-error": "#ffffff",
+            "background": "#f8f9ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "2rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "4rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-xl-mobile": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"],
+            "display-xl": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-panel {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .ambient-shadow {
+      box-shadow: 0 20px 40px -12px rgba(0, 29, 54, 0.08);
+    }
+    .pulse-ring {
+      animation: pulseRing 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 0.15;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Atmospheric Sky-Blue Background -->
+<div class="fixed inset-0 -z-10 bg-gradient-to-br from-surface via-surface-container-low to-surface-container-high pointer-events-none"></div>
+<div class="fixed top-0 right-0 -z-10 w-[820px] h-[820px] rounded-full bg-secondary-fixed/30 blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none"></div>
+<div class="fixed bottom-0 left-64 -z-10 w-[640px] h-[640px] rounded-full bg-primary-fixed/40 blur-3xl translate-y-1/3 pointer-events-none"></div>
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed top-0 docked left-0 h-screen w-64 rounded-r-xl bg-surface-container-low/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none z-40">
+<div class="flex flex-col justify-between h-full p-6">
+<div class="flex flex-col gap-8">
+<!-- Brand & Clinician Header -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">CareBridge</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest/70 border border-surface-container-lowest/80">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Portrait of Dr. Elena Vance, a confident female cardiologist in her forties wearing a crisp white medical coat over soft sky-blue attire, standing in a sunlit modern clinical sanctuary with soft diffused natural lighting, serene editorial minimalism aesthetic, and a clean light blue-white color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7Uhkx51_cdfbZHTqWf_sSaWn5gLKRlr3Qor_6ztYF0zNwBnD1OrCxzI6YdJv38ckYi-rsNHkNQGwys8mbMOmBh6lI8KQON3OJMO5LyICpvkF6QHCGyaJGqD_7HpqQuuOufbTO_ty5wu2udVTppzFEcRE2ppcITBP018nk1_CSJ2zk-kHGlSMapD8yYZ9VSNsPH4CPTF8rH9fzjh_9IMXnJOkwlzFezZ1bE1KXJXpY"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Dr. Elena Vance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cardiology Care</p>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Portal Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/80 text-primary dark:text-inverse-primary font-semibold transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">Anatomy 3D</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="font-label-md text-label-md">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">clinical_notes</span>
+<span class="font-label-md text-label-md">Clinical Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Primary CTA -->
+<button class="w-full py-3 px-4 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md hover:bg-primary-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Consultation</span>
+</button>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4 border-t border-outline-variant/30">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-primary dark:hover:text-inverse-primary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas (1440px Desktop Layout) -->
+<main class="ml-64 min-h-screen flex flex-col justify-between">
+<div class="max-w-[1176px] w-full mx-auto px-10 pt-12 pb-16 flex flex-col gap-12">
+<!-- Top Editorial Header & Quick Actions -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+<div class="flex flex-col gap-3 max-w-2xl">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container-lowest/70 border border-surface-container-lowest/80 glass-panel">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Patient Journey · MRN #CB-84920 · Post-Op Day 6</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface tracking-tight">Care Continuity</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Unified post-operative recovery timeline synchronizing acute cardiac care, pharmacy fulfillment, and home telemetry.
+          </p>
+</div>
+<!-- Quick-Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="px-5 py-3 rounded-full bg-surface-container-lowest/70 glass-panel border border-surface-container-lowest/80 text-on-surface font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-lowest transition-all duration-200 ambient-shadow active:scale-95" id="btn-download-summary" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">download</span>
+<span>Download Care Summary</span>
+</button>
+<button class="px-5 py-3 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-2 hover:bg-primary-container transition-all duration-200 ambient-shadow active:scale-95" id="btn-message-team" type="button">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Message Care Team</span>
+</button>
+</div>
+</header>
+<!-- Horizontal Connected Recovery Journey Timeline -->
+<section aria-label="Horizontal Recovery Journey" class="glass-panel bg-surface-container-lowest/60 border border-surface-container-lowest/70 rounded-xl p-8 ambient-shadow">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Recovery Journey</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">5-phase clinical continuity pathway · Updated today at 08:45 AM</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed-variant font-label-sm text-label-sm">
+            Phase 4 of 5 Active
+          </span>
+</div>
+<!-- Horizontal Stepper Track -->
+<div class="relative">
+<!-- Connecting Line -->
+<div class="absolute top-5 left-6 right-6 h-0.5 bg-outline-variant/40 rounded-full"></div>
+<div class="absolute top-5 left-6 w-[66%] h-0.5 bg-gradient-to-r from-primary via-primary to-secondary rounded-full"></div>
+<div class="grid grid-cols-5 gap-4 relative z-10">
+<!-- Milestone 1 -->
+<button class="milestone-tab group flex flex-col items-start text-left focus:outline-none" data-milestone="0" type="button">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md mb-4 transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary mb-1">Completed</span>
+<span class="font-label-md text-label-md text-on-surface">Acute Care</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Valve Replacement</span>
+</button>
+<!-- Milestone 2 -->
+<button class="milestone-tab group flex flex-col items-start text-left focus:outline-none" data-milestone="1" type="button">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md mb-4 transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary mb-1">Completed</span>
+<span class="font-label-md text-label-md text-on-surface">Cardiology Consult</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Echo &amp; Rhythm Clear</span>
+</button>
+<!-- Milestone 3 -->
+<button class="milestone-tab group flex flex-col items-start text-left focus:outline-none" data-milestone="2" type="button">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md mb-4 transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary mb-1">Completed</span>
+<span class="font-label-md text-label-md text-on-surface">Discharge &amp; Pharmacy Sync</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Meds Verified</span>
+</button>
+<!-- Milestone 4 (In Progress) -->
+<button class="milestone-tab group flex flex-col items-start text-left focus:outline-none" data-milestone="3" type="button">
+<div class="relative w-10 h-10 mb-4 flex items-center justify-center">
+<span class="absolute inset-0 rounded-full bg-secondary-fixed-dim pulse-ring"></span>
+<div class="relative w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">sensors</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary mb-1">In Progress</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Home Recovery &amp; Remote Telemetry</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Live Vitals Active</span>
+</button>
+<!-- Milestone 5 (Scheduled) -->
+<button class="milestone-tab group flex flex-col items-start text-left focus:outline-none" data-milestone="4" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[18px]">event</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Scheduled</span>
+<span class="font-label-md text-label-md text-on-surface">14-Day Clinic Follow-Up</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">May 28 · 10:30 AM</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Asymmetric 12-Column Grid: Vertical Connected Timeline (8 cols) + Recovery Adherence Widget (4 cols) -->
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- Left 8 Columns: Vertical Connected Timeline & Floating Milestone Detail Cards -->
+<section aria-label="Detailed Milestone Timeline" class="col-span-12 lg:col-span-8 relative">
+<!-- Vertical Spine -->
+<div class="absolute left-5 top-6 bottom-6 w-0.5 bg-gradient-to-b from-primary via-secondary to-outline-variant/40 rounded-full"></div>
+<div class="flex flex-col gap-6">
+<!-- Card 4: Home Recovery & Remote Telemetry (In Progress - Highlighted) -->
+<article class="relative pl-14">
+<div class="absolute left-2.5 top-6 w-5 h-5 rounded-full bg-secondary border-4 border-surface-container-lowest shadow-sm"></div>
+<div class="glass-panel bg-surface-container-lowest/75 border border-surface-container-lowest rounded-xl p-6 ambient-shadow">
+<div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">In Progress</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">May 14 – Present</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Home Recovery &amp; Remote Telemetry</h3>
+</div>
+<div class="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface-container-low/80">
+<span class="material-symbols-outlined text-[16px] text-primary">stethoscope</span>
+<span class="font-label-md text-label-md text-on-surface">Dr. Elena Vance</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">
+                  Continuous 24/7 wearable ECG patch and morning blood pressure cuff transmitting to Cardiology Care. Sinus rhythm maintained with zero arrhythmic events over the past 72 hours.
+                </p>
+<!-- Lab Results & Telemetry Snapshot -->
+<div class="grid grid-cols-3 gap-4 p-4 rounded-xl bg-surface-container-low/60 border border-surface-container-lowest/60">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Resting HR</span>
+<span class="font-title-lg text-title-lg text-on-surface">68 bpm</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Morning BP</span>
+<span class="font-title-lg text-title-lg text-on-surface">118/74</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">INR (Home)</span>
+<span class="font-title-lg text-title-lg text-primary">2.3 <span class="font-label-sm text-label-sm text-on-surface-variant">Target</span></span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: Discharge & Pharmacy Sync (Completed) -->
+<article class="relative pl-14">
+<div class="absolute left-2.5 top-6 w-5 h-5 rounded-full bg-primary border-4 border-surface-container-lowest shadow-sm"></div>
+<div class="glass-panel bg-surface-container-lowest/65 border border-surface-container-lowest/80 rounded-xl p-6 ambient-shadow">
+<div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Completed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">May 13 · 02:15 PM</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Discharge &amp; Pharmacy Sync</h3>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low/80">
+<span class="material-symbols-outlined text-[16px] text-primary">local_pharmacy</span>
+<span class="font-label-md text-label-md text-on-surface">CareBridge Rx Synced</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                  Electronic prescriptions transmitted and confirmed prior to discharge. Home delivery completed with automated evening dose reminders enabled.
+                </p>
+<!-- Synced Prescriptions -->
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40 font-label-md text-label-md text-on-surface">
+                    Apixaban 5mg · BID
+                  </span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40 font-label-md text-label-md text-on-surface">
+                    Metoprolol Succinate 25mg · Daily
+                  </span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40 font-label-md text-label-md text-on-surface">
+                    Atorvastatin 40mg · QHS
+                  </span>
+</div>
+</div>
+</article>
+<!-- Card 2: Cardiology Consult (Completed) -->
+<article class="relative pl-14">
+<div class="absolute left-2.5 top-6 w-5 h-5 rounded-full bg-primary border-4 border-surface-container-lowest shadow-sm"></div>
+<div class="glass-panel bg-surface-container-lowest/65 border border-surface-container-lowest/80 rounded-xl p-6 ambient-shadow">
+<div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Completed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">May 12 · 11:00 AM</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Cardiology Consult — Echo &amp; Rhythm Clear</h3>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low/80">
+<span class="material-symbols-outlined text-[16px] text-primary">stethoscope</span>
+<span class="font-label-md text-label-md text-on-surface">Dr. Elena Vance</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Transthoracic echocardiogram confirms well-seated bioprosthetic aortic valve with normal gradients (mean 9 mmHg) and preserved LVEF at 60%.
+                </p>
+</div>
+</article>
+<!-- Card 1: Acute Care (Completed) -->
+<article class="relative pl-14">
+<div class="absolute left-2.5 top-6 w-5 h-5 rounded-full bg-primary border-4 border-surface-container-lowest shadow-sm"></div>
+<div class="glass-panel bg-surface-container-lowest/55 border border-surface-container-lowest/70 rounded-xl p-6 ambient-shadow">
+<div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Completed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">May 09 · Surgical Center</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Acute Care — Valve Replacement</h3>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low/80">
+<span class="material-symbols-outlined text-[16px] text-primary">medical_services</span>
+<span class="font-label-md text-label-md text-on-surface">Dr. Elena Vance &amp; Surgical Team</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Minimally invasive transcatheter aortic valve replacement (TAVR) completed without complication. Post-op Troponin I and eGFR within expected recovery range.
+                </p>
+</div>
+</article>
+<!-- Card 5: 14-Day Clinic Follow-Up (Scheduled) -->
+<article class="relative pl-14">
+<div class="absolute left-2.5 top-6 w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-outline-variant shadow-sm"></div>
+<div class="glass-panel bg-surface-container-lowest/45 border border-surface-container-lowest/60 rounded-xl p-6">
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Scheduled</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">May 28 · 10:30 AM</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">14-Day Clinic Follow-Up</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      In-person incision check, 12-lead ECG, and cardiac rehabilitation clearance with Dr. Elena Vance.
+                    </p>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Right 4 Columns: Recovery Adherence Floating Widget -->
+<aside aria-label="Recovery Adherence" class="col-span-12 lg:col-span-4 flex flex-col gap-6 sticky top-8">
+<div class="glass-panel bg-surface-container-lowest/75 border border-surface-container-lowest rounded-xl p-6 ambient-shadow flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface">Recovery Adherence</h2>
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<!-- 98% Medication Adherence -->
+<div class="p-5 rounded-xl bg-surface-container-low/70 border border-surface-container-lowest/80 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Medication Adherence</span>
+<span class="font-headline-lg text-headline-lg text-primary">98%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">29 of 30 doses on time</span>
+</div>
+<div class="w-14 h-14 rounded-full bg-primary-fixed/60 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">medication</span>
+</div>
+</div>
+<!-- Daily Vitals Streak -->
+<div class="p-5 rounded-xl bg-surface-container-low/70 border border-surface-container-lowest/80 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Daily Vitals Streak</span>
+<span class="font-headline-md text-headline-md text-on-surface">12 Days</span>
+<span class="font-body-sm text-body-sm text-secondary block mt-1">Morning BP &amp; ECG synced</span>
+</div>
+<div class="w-14 h-14 rounded-full bg-secondary-fixed/70 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<!-- Care Team Note -->
+<div class="pt-4 border-t border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1.5">Attending Clinician Note</p>
+<p class="font-body-sm text-body-sm text-on-surface">
+                “Excellent early recovery trajectory. Continue current anticoagulation and daily morning walks.”
+              </p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Minimal Footer (Shared Component) -->
+<footer class="docked full-width bottom bg-surface-container-low/60 dark:bg-inverse-surface mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+          © 2025 CareBridge Health Technologies. All rights reserved.
+        </p>
+<div class="flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Platform</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Terms</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Lightweight Toast Notification for Quick Actions -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-full bg-inverse-surface text-inverse-on-surface shadow-lg glass-panel" id="action-toast">
+<span class="material-symbols-outlined text-[18px] text-inverse-primary">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-message"></span>
+</div>
+<script>
+    (function () {
+      const toast = document.getElementById('action-toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      }
+
+      document.getElementById('btn-download-summary')?.addEventListener('click', () => {
+        showToast('Care Continuity Summary PDF prepared for download.');
+      });
+
+      document.getElementById('btn-message-team')?.addEventListener('click', () => {
+        showToast('Opening secure message thread with Dr. Elena Vance.');
+      });
+    })();
+  </script>
+</body></html>
