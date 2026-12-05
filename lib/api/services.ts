@@ -1,0 +1,41 @@
+import { apiRequestWithFallback } from "./client";
+import {
+  DEMO_APPOINTMENTS,
+  DEMO_AVAILABILITY_REQUESTS,
+  DEMO_CAREGIVERS,
+  DEMO_CARE_GAPS,
+  DEMO_CHW_ASSIGNMENTS,
+  DEMO_DISCHARGE_PLAN,
+  DEMO_DOCTORS,
+  DEMO_DOCUMENTS,
+  DEMO_HOSPITALS,
+  DEMO_MEDICINES,
+  DEMO_PASSPORT,
+  DEMO_PRESCRIPTIONS,
+  DEMO_REFERRALS,
+  DEMO_SCHEMES,
+  DEMO_SOS_ALERTS,
+  DEMO_TIMELINE,
+  DEMO_WARD_BAYS,
+} from "@/mocks/carebridgeData";
+
+export const careBridgeApi = {
+  getHospitals: () => apiRequestWithFallback("/api/hospitals", () => DEMO_HOSPITALS),
+  getWardBays: () => apiRequestWithFallback("/api/hospitals/hosp-st-jude/beds", () => DEMO_WARD_BAYS),
+  getDoctors: () => apiRequestWithFallback("/api/doctors", () => DEMO_DOCTORS),
+  getAppointments: () => apiRequestWithFallback("/api/appointments", () => DEMO_APPOINTMENTS),
+  getHealthPassport: () => apiRequestWithFallback("/api/health-passport", () => DEMO_PASSPORT),
+  getDocuments: () => apiRequestWithFallback("/api/health-documents", () => DEMO_DOCUMENTS),
+  getPrescriptions: () => apiRequestWithFallback("/api/prescriptions", () => DEMO_PRESCRIPTIONS),
+  getCareTimeline: () => apiRequestWithFallback("/api/care-timeline", () => DEMO_TIMELINE),
+  getCareGaps: () => apiRequestWithFallback("/api/care-gaps", () => DEMO_CARE_GAPS),
+  getSosAlerts: () => apiRequestWithFallback("/api/sos", () => DEMO_SOS_ALERTS),
+  getMedicines: () => apiRequestWithFallback("/api/medicines", () => DEMO_MEDICINES),
+  getAvailabilityRequests: () => apiRequestWithFallback("/api/medicine-requests", () => DEMO_AVAILABILITY_REQUESTS),
+  getSchemes: () => apiRequestWithFallback("/api/schemes", () => DEMO_SCHEMES),
+  getCaregivers: () => apiRequestWithFallback("/api/caregivers", () => DEMO_CAREGIVERS),
+  getReferrals: () => apiRequestWithFallback("/api/referrals", () => DEMO_REFERRALS),
+  getDischargePlan: () => apiRequestWithFallback("/api/discharge-plans", () => DEMO_DISCHARGE_PLAN),
+  getChwAssignments: () => apiRequestWithFallback("/api/chw/assignments", () => DEMO_CHW_ASSIGNMENTS),
+};
+

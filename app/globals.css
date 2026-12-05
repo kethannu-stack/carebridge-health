@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cb-surface: #eaf6fc;
+  --cb-surface-dim: #b8ddf4;
+  --cb-surface-bright: #f4fafd;
+  --cb-surface-lowest: #ffffff;
+  --cb-surface-low: #dff0fb;
+  --cb-surface-container: #d7edfa;
+  --cb-surface-high: #c6e5f7;
+  --cb-surface-highest: #b8ddf4;
+  --cb-on-surface: #102d49;
+  --cb-on-surface-variant: #46627c;
+  --cb-inverse-surface: #102d49;
+  --cb-inverse-on-surface: #eaf6fc;
+  --cb-outline: #6c88a2;
+  --cb-outline-variant: #b7d3e8;
+  --cb-primary: #005f9e;
+  --cb-on-primary: #ffffff;
+  --cb-primary-container: #367fc1;
+  --cb-primary-fixed: #cfe9fa;
+  --cb-primary-fixed-dim: #9dcaff;
+  --cb-secondary: #00677f;
+  --cb-secondary-container: #72dcff;
+  --cb-secondary-fixed: #cbeffa;
+  --cb-secondary-fixed-dim: #59c6e8;
+  --cb-tertiary: #5a50a8;
+  --cb-tertiary-fixed: #e4dfff;
+  --cb-tertiary-fixed-dim: #9b91ef;
+  --cb-error: #ba1a1a;
+  --cb-error-container: #ffdad6;
+  --cb-on-error-container: #93000a;
+  --cb-hero-top: #8ec5e8;
+  --cb-hero-mid: #b8ddf4;
+  --cb-hero-bot: #d7edfa;
+  --cb-glass-bg: rgba(255, 255, 255, 0.64);
+  --cb-glass-bg-strong: rgba(255, 255, 255, 0.80);
+  --cb-glass-border: rgba(255, 255, 255, 0.78);
+  --cb-ambient-shadow: 0 20px 40px -12px rgba(16, 45, 73, 0.09);
+}
+
+.dark {
+  --cb-surface: #071322;
+  --cb-surface-dim: #0a1b30;
+  --cb-surface-bright: #102642;
+  --cb-surface-lowest: #0d1f36;
+  --cb-surface-low: #0b192d;
+  --cb-surface-container: #11243d;
+  --cb-surface-high: #162d4b;
+  --cb-surface-highest: #1c375b;
+  --cb-on-surface: #eef5ff;
+  --cb-on-surface-variant: #a9bfd8;
+  --cb-inverse-surface: #eaf1ff;
+  --cb-inverse-on-surface: #081728;
+  --cb-outline: #6c839e;
+  --cb-outline-variant: #254061;
+  --cb-primary: #59b4f5;
+  --cb-on-primary: #031b30;
+  --cb-primary-container: #367fc1;
+  --cb-primary-fixed: #12365c;
+  --cb-primary-fixed-dim: #2b5d91;
+  --cb-secondary: #59c6e8;
+  --cb-secondary-container: #0c4b5e;
+  --cb-secondary-fixed: #0f3f52;
+  --cb-secondary-fixed-dim: #59c6e8;
+  --cb-tertiary: #a99ff7;
+  --cb-tertiary-fixed: #2b2461;
+  --cb-tertiary-fixed-dim: #7269c3;
+  --cb-error: #ff897d;
+  --cb-error-container: #5c1414;
+  --cb-on-error-container: #ffdad6;
+  --cb-hero-top: #07192d;
+  --cb-hero-mid: #0c2745;
+  --cb-hero-bot: #0b192d;
+  --cb-glass-bg: rgba(13, 31, 54, 0.74);
+  --cb-glass-bg-strong: rgba(16, 38, 66, 0.90);
+  --cb-glass-border: rgba(126, 178, 229, 0.22);
+  --cb-ambient-shadow: 0 24px 48px -12px rgba(0, 6, 16, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--cb-surface);
+  --color-surface: var(--cb-surface);
+  --color-surface-dim: var(--cb-surface-dim);
+  --color-surface-bright: var(--cb-surface-bright);
+  --color-surface-lowest: var(--cb-surface-lowest);
+  --color-surface-low: var(--cb-surface-low);
+  --color-surface-container: var(--cb-surface-container);
+  --color-surface-high: var(--cb-surface-high);
+  --color-surface-highest: var(--cb-surface-highest);
+  --color-on-surface: var(--cb-on-surface);
+  --color-on-surface-variant: var(--cb-on-surface-variant);
+  --color-inverse-surface: var(--cb-inverse-surface);
+  --color-inverse-on-surface: var(--cb-inverse-on-surface);
+  --color-outline: var(--cb-outline);
+  --color-outline-variant: var(--cb-outline-variant);
+  --color-primary: var(--cb-primary);
+  --color-on-primary: var(--cb-on-primary);
+  --color-primary-container: var(--cb-primary-container);
+  --color-primary-fixed: var(--cb-primary-fixed);
+  --color-primary-fixed-dim: var(--cb-primary-fixed-dim);
+  --color-secondary: var(--cb-secondary);
+  --color-secondary-container: var(--cb-secondary-container);
+  --color-secondary-fixed: var(--cb-secondary-fixed);
+  --color-secondary-fixed-dim: var(--cb-secondary-fixed-dim);
+  --color-tertiary: var(--cb-tertiary);
+  --color-tertiary-fixed: var(--cb-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--cb-tertiary-fixed-dim);
+  --color-error: var(--cb-error);
+  --color-error-container: var(--cb-error-container);
+  --color-on-error-container: var(--cb-on-error-container);
+  --font-display: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(160deg, #b8ddf4 0%, #d7edfa 35%, #eaf6fc 70%, #f4fafd 100%);
+  background-attachment: fixed;
+  color: var(--cb-on-surface);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+  overflow-x: hidden;
+}
+
+.dark body {
+  background: linear-gradient(160deg, #07192d 0%, #0a1b30 45%, #071322 100%);
+}
+
+.font-editorial {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+.glass-panel {
+  background: var(--cb-glass-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--cb-glass-border);
+  box-shadow: var(--cb-ambient-shadow);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.glass-panel-strong {
+  background: var(--cb-glass-bg-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--cb-glass-border);
+  box-shadow: var(--cb-ambient-shadow);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.portal-canvas-bg {
+  background: radial-gradient(circle at 65% 20%, rgba(142, 197, 232, 0.42), transparent 55%),
+    linear-gradient(145deg, #c7e6f9 0%, #d7edfa 40%, #eaf6fc 75%, #f4fafd 100%);
+}
+
+.dark .portal-canvas-bg {
+  background: radial-gradient(circle at 65% 22%, rgba(54, 127, 193, 0.22), transparent 54%),
+    linear-gradient(180deg, #0b2038 0%, #09182b 50%, #071322 100%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes pulseOrb {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.45;
+  }
+}
+
+.animate-orb {
+  animation: pulseOrb 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-orb {
+    animation: none !important;
+  }
+}
